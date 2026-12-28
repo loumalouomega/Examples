@@ -23,6 +23,10 @@ The Examples are continously updated and extended
 - [Arc block](use_cases/arc_block/README.md)
 - [Gears](use_cases/gears/README.md)
 - [Self-contact](use_cases/self_contact/README.md)
+- [3D Woven fiber mesh indentation (beam-to-beam ABC)](use_cases/beam_woven_fabric_indentation/README.md)
+- [7-fiber braided rope twist (beam-to-beam self-contact)](use_cases/beam_rope_twist_7fiber/README.md)
+- [Dynamic 3D beam-on-beam impact & rebound](use_cases/beam_dynamic_impact_rebound/README.md)
+- [3D beam on elastic solid foundation (beam-to-surface GPTS)](use_cases/beam_on_elastic_foundation_3d/README.md)
 
 
 
