@@ -1,0 +1,38 @@
+{
+    "properties" : [{
+        "model_part_name" : "Structure.Parts_Solid_Solid_Auto1",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name"      : "HyperElasticFactory",
+                "potential" : "NeoHookean",
+                "law_type"  : "PlaneStrain2D",
+                "thermal"   : true
+            },
+            "Variables"        : {
+                "DENSITY"                       : 1000.0,
+                "YOUNG_MODULUS"                 : 2.0e6,
+                "POISSON_RATIO"                 : 0.4,
+                "THERMAL_EXPANSION_COEFFICIENT" : 8.0e-4,
+                "REFERENCE_TEMPERATURE"         : 25.2
+            },
+            "Tables"           : {
+                "TEMPERATURE_vs_E" : {
+                    "input_variable"  : "TEMPERATURE",
+                    "output_variable" : "YOUNG_MODULUS",
+                    "data"            : [[0.0, 2.0e6], [300.0, 0.8e6]]
+                }
+            },
+            "accessors"        : {
+                "accessor_E" : {
+                    "accessor_type" : "table_accessor",
+                    "properties"    : {
+                        "table_input_variable"      : "TEMPERATURE",
+                        "table_output_variable"     : "YOUNG_MODULUS",
+                        "table_input_variable_type" : "node_historical"
+                    }
+                }
+            }
+        }
+    }]
+}
