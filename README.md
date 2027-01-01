@@ -29,6 +29,11 @@ Unit tests should *not* be uploaded to this repository. Please put them in the `
 - [Supersonic flow over a wedge](https://github.com/KratosMultiphysics/Examples/tree/master/fluid_dynamics/validation/compressible_Wedge/README.md)
 - [Two-fluids dam break scenario](https://github.com/KratosMultiphysics/Examples/blob/master/fluid_dynamics/validation/two_fluid_dam_break/README.md)
 - [Two-fluids wave propagation](https://github.com/KratosMultiphysics/Examples/blob/master/fluid_dynamics/validation/two_fluid_wave/README.md)
+- [Body-fitted 100 Re cylinder with passive scalars (explicit solver)](fluid_dynamics/validation/body_fitted_cylinder_100Re_vectorized/README.md)
+- [Low Mach thermally driven cavity (explicit solver)](fluid_dynamics/validation/low_mach_thermally_driven_cavity_vectorized/README.md)
+- [Taylor-Green vortex at Re = 1600](fluid_dynamics/validation/taylor_green_vortex_Re1600_vectorized/README.md)
+- [Layered packed bed](fluid_dynamics/validation/layered_packed_bed_vectorized/README.md)
+- [Couette flow of a Bingham fluid](fluid_dynamics/validation/bingham_couette_rheometer_vectorized/README.md)
 
 ## Potential Flow
 
@@ -77,8 +82,12 @@ Unit tests should *not* be uploaded to this repository. Please put them in the `
 
 ## Conjugate Heat Transfer (CHT)
 
+**Use cases**
+- [Plate-fin heat sink cooled by air](conjugate_heat_transfer/use_cases/plate_fin_heat_sink_vectorized/README.md)
+
 **Validation**
 - [Cylinder cooling Re = 100 and Pr = 2](conjugate_heat_transfer/validation/cylinder_cooling_Re100_Pr2/README.md)
+- [Cylinder cooling Re = 100 and Pr = 2 (explicit solver)](conjugate_heat_transfer/validation/cylinder_cooling_Re100_Pr2_vectorized/README.md)
 
 ## Fluid-Structure Interaction (FSI)
 
@@ -181,3 +190,4 @@ Unit tests should *not* be uploaded to this repository. Please put them in the `
 - [Convection-Diffusion gaussian hill problem](convection_diffusion/validation/gaussian_hill_with_diffusion_explicit)
 - [Rotating pulse problem](convection_diffusion/validation/rotating_pulse_explicit)
 - [Space and time convergence tests](convection_diffusion/validation/space_time_convergence_test)
+- [Solid body rotation with and without FCT](convection_diffusion/validation/solid_body_rotation_vectorized)

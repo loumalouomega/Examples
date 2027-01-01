@@ -13,3 +13,8 @@ This folder contains the validation cases:
 - [Supersonic flow over a wedge](https://github.com/KratosMultiphysics/Examples/tree/master/fluid_dynamics/validation/compressible_Wedge/README.md)
 - [Two-fluids dam break scenario](https://github.com/KratosMultiphysics/Examples/blob/master/fluid_dynamics/validation/two_fluid_dam_break/README.md)
 - [Two-fluids wave propagation](https://github.com/KratosMultiphysics/Examples/blob/master/fluid_dynamics/validation/two_fluid_wave/README.md)
+- [Body-fitted 100 Re cylinder with passive scalars (explicit solver)](body_fitted_cylinder_100Re_vectorized/README.md)
+- [Low Mach thermally driven cavity (explicit solver)](low_mach_thermally_driven_cavity_vectorized/README.md)
+- [Taylor-Green vortex at Re = 1600](taylor_green_vortex_Re1600_vectorized/README.md)
+- [Layered packed bed](layered_packed_bed_vectorized/README.md)
+- [Couette flow of a Bingham fluid](bingham_couette_rheometer_vectorized/README.md)
