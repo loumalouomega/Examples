@@ -1,0 +1,75 @@
+{
+    "properties" : [{
+        "model_part_name" : "Structure.Rubber",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "GenericThermalHyperElasticMooneyRivlinPlaneStrain2DLaw"
+            },
+            "Variables"        : {
+                "C10"                           : 0.8,
+                "C01"                           : 0.2,
+                "BULK_MODULUS"                  : 100.0,
+                "YOUNG_MODULUS"                 : 6.0,
+                "THERMAL_EXPANSION_COEFFICIENT" : 1.8e-4,
+                "REFERENCE_TEMPERATURE"         : 20.0
+            },
+            "Tables"           : {
+                "TEMPERATURE_vs_C10" : {
+                    "input_variable"  : "TEMPERATURE",
+                    "output_variable" : "C10",
+                    "data"            : [[-73.15, 0.545797], [226.85, 1.364490]]
+                },
+                "TEMPERATURE_vs_C01" : {
+                    "input_variable"  : "TEMPERATURE",
+                    "output_variable" : "C01",
+                    "data"            : [[-73.15, 0.136449], [226.85, 0.341123]]
+                }
+            },
+            "accessors"        : {
+                "accessor_C10" : {
+                    "accessor_type" : "table_accessor",
+                    "properties"    : {
+                        "table_input_variable"      : "TEMPERATURE",
+                        "table_output_variable"     : "C10",
+                        "table_input_variable_type" : "node_historical"
+                    }
+                },
+                "accessor_C01" : {
+                    "accessor_type" : "table_accessor",
+                    "properties"    : {
+                        "table_input_variable"      : "TEMPERATURE",
+                        "table_output_variable"     : "C01",
+                        "table_input_variable_type" : "node_historical"
+                    }
+                }
+            }
+        }
+    },{
+        "model_part_name" : "Structure.Lid",
+        "properties_id"   : 2,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "KirchhoffSaintVenantPlaneStrain2DLaw"
+            },
+            "Variables"        : {
+                "YOUNG_MODULUS" : 6.0,
+                "POISSON_RATIO" : 0.3
+            },
+            "Tables"           : {}
+        }
+    },{
+        "model_part_name" : "Structure.Wall",
+        "properties_id"   : 3,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "KirchhoffSaintVenantPlaneStrain2DLaw"
+            },
+            "Variables"        : {
+                "YOUNG_MODULUS" : 6.0,
+                "POISSON_RATIO" : 0.3
+            },
+            "Tables"           : {}
+        }
+    }]
+}
