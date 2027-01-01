@@ -1,0 +1,7 @@
+{
+    "Coulomb"             : {"frictional_law" : "Coulomb",             "parameters" : {"FRICTION_COEFFICIENT" : 0.1}},
+    "CappedCoulomb"       : {"frictional_law" : "CappedCoulomb",       "parameters" : {"FRICTION_COEFFICIENT" : 0.1, "FRICTION_COHESION" : 0.0, "TRESCA_FRICTION_THRESHOLD" : 3.0e7}},
+    "SmoothCappedCoulomb" : {"frictional_law" : "SmoothCappedCoulomb", "parameters" : {"FRICTION_COEFFICIENT" : 0.1, "FRICTION_COHESION" : 0.0, "TRESCA_FRICTION_THRESHOLD" : 3.0e7}},
+    "PowerLaw"            : {"frictional_law" : "PowerLaw",            "parameters" : {"FRICTION_POWER_COEFFICIENT" : 3.981, "FRICTION_POWER_EXPONENT" : 0.8, "FRICTION_REFERENCE_PRESSURE" : 1.0e6}},
+    "WanheimBay"          : {"frictional_law" : "WanheimBay",          "parameters" : {"FRICTION_FACTOR" : 0.455, "FRICTION_SHEAR_YIELD_STRESS" : 1.0e8}}
+}
