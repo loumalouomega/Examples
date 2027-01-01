@@ -29,7 +29,7 @@ python3 MainKratos.py
 python3 plot_results.py
 ```
 
-The mesh is created with `create_mesh.py`. The `tangent_factor` of the contact process is 1.0. With the default value (2.5E-02) the analysis also converges, but some nodes have the traction in the direction of the slip instead of the opposite one, and the force is lower.
+The mesh is created with `create_mesh.py`. The `tangent_factor` of the contact process is 1.0. With 2.5E-02, the default value of previous versions, the analysis also converges, but some nodes have the traction in the direction of the slip instead of the opposite one, and the force is lower.
 
 ## Results
 

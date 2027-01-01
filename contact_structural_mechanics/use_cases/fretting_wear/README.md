@@ -19,7 +19,7 @@ The following applications of Kratos are used:
 - Oscillation: 10 cycles with an amplitude of 10 _&mu;m_ and 40 steps by cycle
 - Law: `WearCoulomb`. The friction coefficient goes from 0.3 to 0.6, with a critical work of 5.0E+04 _J/m&sup2;_. The wear coefficient is 1.0E-13 _1/Pa_
 
-The elements of both contact surfaces have 10 _&mu;m_. The slip of one step must be small compared with them. The pairs of contact are searched once by step, and with large increments a part of the surface is not integrated, and the pressure has peaks. The `tangent_factor` of the contact process is 1.0 instead of the default value (2.5E-02).
+The elements of both contact surfaces have 10 _&mu;m_. The slip of one step must be small compared with them. The pairs of contact are searched once by step, and with large increments a part of the surface is not integrated, and the pressure has peaks. The `tangent_factor` of the contact process is 1.0 (2.5E-02 was the default value in previous versions).
 
 To run the case and create the figure (with Matplotlib):
 

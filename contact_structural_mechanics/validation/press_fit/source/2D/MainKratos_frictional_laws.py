@@ -64,7 +64,7 @@ if __name__ == "__main__":
         parameters["output_processes"] = {}
         contact_settings = parameters["processes"]["contact_process_list"][0]["Parameters"]
         contact_settings.pop("friction_coefficients")
-        contact_settings["tangent_factor"] = 1.0 # With the default value (2.5e-2) some steps do not converge
+        contact_settings["tangent_factor"] = 1.0 # With 2.5e-2, the default value of previous versions, more steps do not converge
         contact_settings["frictional_law"] = laws[name]["frictional_law"]
         contact_settings["frictional_law_parameters"] = {"0" : laws[name]["parameters"]}
 

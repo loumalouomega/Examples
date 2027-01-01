@@ -75,7 +75,7 @@ The parameters have been chosen so all the laws are similar with low pressures: 
 | `PowerLaw` | 2.70E+07 | 1.66E+07 |
 | `WanheimBay` | 3.01E+07 | 1.98E+07 |
 
-The traction of the sliding nodes is the one of the law in all the cases: the relative error is below 1.5E-04 in 99% of the nodes and steps. The `tangent_factor` of the contact process is 1.0. With the default value (2.5E-02) the reaction is the same, but more steps do not converge. With 1.0 they are between 1 and 4 of 2241, depending on the law.
+The traction of the sliding nodes is the one of the law in all the cases: the relative error is below 1.5E-04 in 99% of the nodes and steps. The `tangent_factor` of the contact process is 1.0. With 2.5E-02, the default value of previous versions, the reaction is the same, but more steps do not converge. With 1.0 they are between 1 and 4 of 2241, depending on the law.
 
 `Tresca` is not included. Its traction does not depend on the pressure, and when the corner of the block enters the channel the nodes which are losing the contact still have all of it, so the elements are inverted.
 

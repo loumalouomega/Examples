@@ -32,8 +32,8 @@ python3 plot_results.py
 
 The first script accepts the names of the cases as arguments. The second one needs Matplotlib and SciPy. The mesh is created with `create_mesh.py`.
 
-Two settings of the contact process are not the default ones:
-- `tangent_factor` is 1.0. With the default value (2.5E-02) the traction of some nodes can converge to the direction of the slip, instead of the opposite one.
+Two settings of the contact process are important:
+- `tangent_factor` is 1.0. With 2.5E-02, the default value of previous versions, the traction of some nodes can converge to the direction of the slip, instead of the opposite one.
 - `search_factor` is 20.0. The elements of the base are much larger than the ones of the block, and with the default value (3.5) some pairs are not found.
 
 ## Results
