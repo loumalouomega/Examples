@@ -78,7 +78,7 @@
                     "1" : ["CONTACT_Contact_master_Auto2"]
                 },
                 "contact_type"        : "FrictionlessComponents",
-                "advance_ALM_parameters" : {
+                "advanced_ALM_parameters" : {
                     "stiffness_factor"            : 1.0e1
                 }
             }
