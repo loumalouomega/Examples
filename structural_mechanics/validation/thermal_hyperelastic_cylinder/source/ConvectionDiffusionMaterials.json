@@ -1,0 +1,14 @@
+{
+    "properties" : [{
+        "model_part_name" : "ThermalModelPart.Cylinder",
+        "properties_id"   : 1,
+        "Material"        : {
+            "Variables" : {
+                "DENSITY"       : 1.0e-12,
+                "CONDUCTIVITY"  : 0.2,
+                "SPECIFIC_HEAT" : 1.0
+            },
+            "Tables"    : {}
+        }
+    }]
+}

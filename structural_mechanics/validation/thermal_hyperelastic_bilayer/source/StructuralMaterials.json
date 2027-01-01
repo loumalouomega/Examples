@@ -1,0 +1,55 @@
+{
+    "properties" : [{
+        "model_part_name" : "Structure.ActiveLayer",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "GenericThermalHyperElasticNeoHookeanPlaneStress2DLaw"
+            },
+            "Variables"        : {
+                "YOUNG_MODULUS"         : 4.0,
+                "POISSON_RATIO"         : 0.45,
+                "REFERENCE_TEMPERATURE" : 20.0,
+                "THICKNESS"             : 1.0
+            },
+            "Tables"           : {
+                "TEMPERATURE_vs_E"     : {
+                    "input_variable"  : "TEMPERATURE",
+                    "output_variable" : "YOUNG_MODULUS",
+                    "data"            : [[20.0, 4.0], [70.0, 2.0], [120.0, 1.0]]
+                },
+                "TEMPERATURE_vs_ALPHA" : {
+                    "input_variable"  : "TEMPERATURE",
+                    "output_variable" : "THERMAL_EXPANSION_COEFFICIENT",
+                    "data"            : [[20.0, 3.0e-4], [70.0, 1.0e-3], [120.0, 1.2e-3]]
+                }
+            },
+            "accessors"        : {
+                "accessor_E" : {
+                    "accessor_type" : "table_accessor",
+                    "properties"    : {
+                        "table_input_variable"      : "TEMPERATURE",
+                        "table_output_variable"     : "YOUNG_MODULUS",
+                        "table_input_variable_type" : "node_historical"
+                    }
+                }
+            }
+        }
+    },{
+        "model_part_name" : "Structure.PassiveLayer",
+        "properties_id"   : 2,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "GenericThermalHyperElasticNeoHookeanPlaneStress2DLaw"
+            },
+            "Variables"        : {
+                "YOUNG_MODULUS"                 : 4.0,
+                "POISSON_RATIO"                 : 0.45,
+                "THERMAL_EXPANSION_COEFFICIENT" : 1.0e-5,
+                "REFERENCE_TEMPERATURE"         : 20.0,
+                "THICKNESS"                     : 1.0
+            },
+            "Tables"           : {}
+        }
+    }]
+}

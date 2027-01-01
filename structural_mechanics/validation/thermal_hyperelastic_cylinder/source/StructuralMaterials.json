@@ -1,0 +1,18 @@
+{
+    "properties" : [{
+        "model_part_name" : "Structure.Cylinder",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "GenericThermalHyperElasticNeoHookeanPlaneStrain2DLaw"
+            },
+            "Variables"        : {
+                "YOUNG_MODULUS"                 : 2.0,
+                "POISSON_RATIO"                 : 0.4,
+                "THERMAL_EXPANSION_COEFFICIENT" : 6.0e-4,
+                "REFERENCE_TEMPERATURE"         : 20.0
+            },
+            "Tables"           : {}
+        }
+    }]
+}
