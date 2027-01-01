@@ -22,7 +22,7 @@ cd source
 python3 MainKratos.py
 python3 plot_results.py
 ```
-The solver is explicit, so its cost is proportional to the number of substeps. In the CPU it takes about 40 minutes (one thread). The results below were obtained in the CPU. The solver can also run in a GPU, with `"parallel_type" : "gpu"` in the `problem_data` of `ProjectParameters.json` (it requires `cupy`).
+The solver is explicit, so its cost is proportional to the number of substeps. In the CPU it takes about 40 minutes (one thread). The results below were obtained in the CPU. The solver has also a GPU backend, which is selected with `"parallel_type" : "gpu"` in the `problem_data` of `ProjectParameters.json` and requires `cupy`, but this example has not been tested with it.
 
 ## Results
 | Quantity | Computed | Reference | Difference |

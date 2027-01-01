@@ -1,6 +1,7 @@
 import numpy as np
 
 import KratosMultiphysics as KM
+import KratosMultiphysics.FluidDynamicsApplication.cfd_utils as cfd_utils
 from KratosMultiphysics.FluidDynamicsApplication.vectorized_cfd_stage import VectorizedCFDStage
 
 T_0, P_0, T_HOT, T_COLD = 600.0, 101325.0, 960.0, 240.0
@@ -29,7 +30,7 @@ class LowMachCavityAnalysis(VectorizedCFDStage):
     def Finalize(self):
         super().Finalize()
         self.output_file.close()
-        np.savez("final_fields.npz", X=np.array([[node.X, node.Y] for node in self.model_part.Nodes]), connectivity=np.array(self.connectivity),
+        np.savez("final_fields.npz", X=np.array([[node.X, node.Y] for node in self.model_part.Nodes]), connectivity=cfd_utils.asnumpy(self.connectivity),
                  VELOCITY=np.stack([self._Get(KM.VELOCITY_X), self._Get(KM.VELOCITY_Y)], axis=1), TEMPERATURE=self._Get(KM.TEMPERATURE), PRESSURE=self._Get(KM.PRESSURE))
 
 

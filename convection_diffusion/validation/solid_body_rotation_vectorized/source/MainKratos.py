@@ -27,8 +27,8 @@ class SolidBodyRotationAnalysis(VectorizedThermalStage):
         self.T_0 = InitialCondition(*self.X.T)
         for node, value in zip(self.model_part.Nodes, self.T_0):
             node.SetSolutionStepValue(KM.TEMPERATURE, value)
-        self.mass = 1.0 / np.asarray(self.thermal.solver.inv_lumped_volume)
-        self.connectivity = np.array(self.thermal.solver.connectivity)
+        self.mass = 1.0 / cfd_utils.asnumpy(self.thermal.solver.inv_lumped_volume)
+        self.connectivity = cfd_utils.asnumpy(self.thermal.solver.connectivity)
         self.minimum, self.maximum = np.inf, -np.inf
 
     def FinalizeSolutionStep(self):

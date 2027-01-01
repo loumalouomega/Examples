@@ -1,6 +1,7 @@
 import numpy as np
 
 import KratosMultiphysics as KM
+import KratosMultiphysics.FluidDynamicsApplication.cfd_utils as cfd_utils
 from KratosMultiphysics.FluidDynamicsApplication.vectorized_cfd_stage import VectorizedCFDStage
 
 MU, RHO, C_F, PERMEABILITIES = 0.01, 1.0, 0.5, (0.01, 0.0025)
@@ -52,14 +53,14 @@ class PackedBedAnalysis(VectorizedCFDStage):
             f"pressure_gradient {(p[column(2.0)].mean() - p[column(3.0)].mean()):.5f} {G:.5f}"]
         for name, y, exact in (("u_upper", 0.75, velocities[0]), ("u_lower", 0.25, velocities[1])):
             lines.append(f"{name} {u[column(2.5) & (np.abs(self.X[:, 1] - y) < 1.0e-6)][0]:.5f} {exact:.5f}")
-        heat = float(np.asarray(self.M) @ self._Get(KM.HEAT_FLUX)) # rho·cp and the flow rate are 1
+        heat = float(cfd_utils.asnumpy(self.M) @ self._Get(KM.HEAT_FLUX)) # rho·cp and the flow rate are 1
         with open("outlet.dat") as output_file:
             T_out, _, residence_time = map(float, output_file.readlines()[-1].split()[1:])
         lines += [f"outlet_temperature {T_out:.5f} {heat:.5f}", f"mean_residence_time {residence_time:.5f} 5.00000"]
         with open("results.dat", "w") as output_file:
             output_file.write("\n".join(lines) + "\n")
         print("\n".join(lines))
-        np.savez("final_fields.npz", X=self.X, connectivity=np.array(self.connectivity), VELOCITY_X=u, PRESSURE=p, TEMPERATURE=T, MIXTURE_FRACTION=self._Get(KM.MIXTURE_FRACTION))
+        np.savez("final_fields.npz", X=self.X, connectivity=cfd_utils.asnumpy(self.connectivity), VELOCITY_X=u, PRESSURE=p, TEMPERATURE=T, MIXTURE_FRACTION=self._Get(KM.MIXTURE_FRACTION))
 
 
 if __name__ == "__main__":

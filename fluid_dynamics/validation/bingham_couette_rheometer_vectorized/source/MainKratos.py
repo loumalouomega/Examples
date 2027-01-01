@@ -46,7 +46,6 @@ if __name__ == "__main__":
         parameters["solver_settings"]["viscosity_settings"]["rheology"]["maximum_viscosity"].SetDouble(maximum_viscosity)
         simulation = CouetteAnalysis(KM.Model(), parameters)
         simulation.Run()
-        cfd_utils.reset() # The backend can only be configured once, unless it is reset
 
         X = np.array([[node.X, node.Y] for node in simulation.model_part.Nodes])
         r = np.linalg.norm(X, axis=1)
@@ -54,9 +53,11 @@ if __name__ == "__main__":
         errors = [np.abs(v_theta - ExactVelocity(r, limit)[0]).max() for limit in (np.inf, maximum_viscosity)]
         lines.append(f"{maximum_viscosity:g} {errors[0]:.5f} {errors[1]:.5f} {simulation.change:.2e}")
         fields[f"v_{maximum_viscosity:g}"] = v_theta
-        fields[f"mu_{maximum_viscosity:g}"] = np.asarray(simulation.mu_el)
+        fields[f"mu_{maximum_viscosity:g}"] = cfd_utils.asnumpy(simulation.mu_el)
+        fields["connectivity"] = cfd_utils.asnumpy(simulation.connectivity)
+        cfd_utils.reset() # The backend can only be configured once, unless it is reset
     lines.append(f"# Yield radius: {ExactVelocity(1.0)[1]:.5f}")
     with open("errors.dat", "w") as output_file:
         output_file.write("\n".join(lines) + "\n")
     print("\n".join(lines))
-    np.savez("final_fields.npz", X=X, connectivity=np.array(simulation.connectivity), **fields)
+    np.savez("final_fields.npz", X=X, **fields)
