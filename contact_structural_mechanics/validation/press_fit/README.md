@@ -52,6 +52,24 @@ The frictional stress evolution is:
 
 ![](data/animation_2d.gif)
 
+#### Uzawa loop
+
+`ProjectParameters_uzawa.json` solves the 2D setup with `PenaltyContactFrictional` and the Uzawa loop (`uzawa_settings`) instead of the ALM. The problem has displacement DoFs only, and it can be solved with a constant time step of 0.01 (130 steps). To run it, replace the name of the file in `MainKratos.py`.
+
+<p align="center">
+  <img src="data/solution_2d_uzawa.png" alt="Horizontal reaction with the ALM and with the Uzawa loop" style="width: 600px;"/>
+</p>
+
+| | Steps | Steps not converged | Newton iterations | Maximum reaction |
+|---|---|---|---|---|
+| ALM, time steps of `ProjectParameters.json` | 2241 | 4 | 12579 | 33.66 *MN/m* |
+| Uzawa loop | 130 | 3 | 1822 | 33.65 *MN/m* |
+
+- The ALM results are computed with `tangent_factor` and `slip_augmentation_coefficient` equal to 1. With the values of `ProjectParameters.json` an element is inverted at t = 0.095, and with these ones and a time step of 0.01 it is inverted at t = 0.39.
+- While the block slides before entering in the channel the reaction must be &mu;N = 0.305 *MN/m*. The Uzawa loop gives this value, but the ALM gives a lower one (0.06 *MN/m* at t = 0.1) up to t = 0.3.
+- The 3 steps that do not converge in the Uzawa loop are t = 0.47, 0.50 and 0.53, while the block enters in the channel. The penetration is lower than the tolerance, but the relative change of the multiplier stays at 2-6e-3, with a tolerance of 1e-4. With a time step of 0.02 an element is inverted at t = 0.58.
+- This is the coarse mesh, `press_fit.mdpa`.
+
 ### Custom setup (3D):
 
 The reaction in the base support most wetern points is:
