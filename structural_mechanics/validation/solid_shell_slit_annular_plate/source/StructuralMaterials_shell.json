@@ -1,0 +1,20 @@
+{
+    "properties": [
+        {
+            "model_part_name": "Structure.structure",
+            "properties_id": 1,
+            "Material": {
+                "constitutive_law": {
+                    "name": "LinearElasticPlaneStress2DLaw"
+                },
+                "Variables": {
+                    "DENSITY": 1.0,
+                    "YOUNG_MODULUS": 21000000.0,
+                    "POISSON_RATIO": 0.0,
+                    "THICKNESS": 0.03
+                },
+                "Tables": {}
+            }
+        }
+    ]
+}
