@@ -1,0 +1,158 @@
+{
+    "problem_data": {
+        "problem_name": "hinged_panel_ssolag",
+        "parallel_type": "OpenMP",
+        "echo_level": 0,
+        "start_time": 0.0,
+        "end_time": 300.0
+    },
+    "solver_settings": {
+        "solver_type": "Static",
+        "model_part_name": "Structure",
+        "domain_size": 3,
+        "echo_level": 0,
+        "analysis_type": "non_linear",
+        "model_import_settings": {
+            "input_type": "mdpa",
+            "input_filename": "panel_ssolag"
+        },
+        "material_import_settings": {
+            "materials_filename": "StructuralMaterials_solid_shell.json"
+        },
+        "time_stepping": {
+            "time_step": 1.0
+        },
+        "rotation_dofs": false,
+        "solving_strategy_settings": {
+            "type": "arc_length",
+            "advanced_settings": {
+                "desired_iterations": 4,
+                "max_radius_factor": 2.0,
+                "min_radius_factor": 0.01,
+                "loads_sub_model_part_list": [
+                    "load"
+                ],
+                "loads_variable_list": [
+                    "POINT_LOAD"
+                ]
+            }
+        },
+        "convergence_criterion": "residual_criterion",
+        "residual_relative_tolerance": 1e-06,
+        "residual_absolute_tolerance": 1e-06,
+        "max_iteration": 30,
+        "linear_solver_settings": {
+            "solver_type": "LinearSolversApplication.sparse_lu"
+        }
+    },
+    "processes": {
+        "constraints_process_list": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.symmetry_x",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [
+                        true,
+                        false,
+                        false
+                    ],
+                    "value": [
+                        0.0,
+                        null,
+                        null
+                    ],
+                    "interval": [
+                        0.0,
+                        "End"
+                    ]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.symmetry_y",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [
+                        false,
+                        true,
+                        false
+                    ],
+                    "value": [
+                        null,
+                        0.0,
+                        null
+                    ],
+                    "interval": [
+                        0.0,
+                        "End"
+                    ]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.hinge",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [
+                        true,
+                        true,
+                        true
+                    ],
+                    "value": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "interval": [
+                        0.0,
+                        "End"
+                    ]
+                }
+            }
+        ],
+        "loads_process_list": [
+            {
+                "python_module": "assign_vector_variable_to_conditions_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.load",
+                    "variable_name": "POINT_LOAD",
+                    "value": [
+                        0.0,
+                        0.0,
+                        -6.6666666667
+                    ],
+                    "interval": [
+                        0.0,
+                        "End"
+                    ]
+                }
+            }
+        ],
+        "list_other_processes": []
+    },
+    "output_processes": {
+        "vtk_output": [
+            {
+                "python_module": "vtk_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure",
+                    "output_control_type": "step",
+                    "output_interval": 5,
+                    "file_format": "binary",
+                    "output_sub_model_parts": false,
+                    "output_path": "vtk_output_ssolag",
+                    "nodal_solution_step_data_variables": [
+                        "DISPLACEMENT",
+                        "REACTION"
+                    ]
+                }
+            }
+        ]
+    }
+}
