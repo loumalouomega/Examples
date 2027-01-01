@@ -8,6 +8,7 @@
     },
     "solver_settings"  : {
         "solver_type"                        : "Dynamic",
+        "scheme_type"                        : "backward_euler",
         "model_part_name"                    : "Structure",
         "domain_size"                        : 3,
         "echo_level"                         : 1,
@@ -29,12 +30,12 @@
                 [2.5, 4.0e-2]
             ]
         },
-        "convergence_criterion"              : "contact_residual_criterion",
+        "convergence_criterion"              : "contact_mixed_criterion",
         "displacement_relative_tolerance"    : 0.0001,
         "displacement_absolute_tolerance"    : 1e-9,
         "residual_relative_tolerance"        : 0.0001,
         "residual_absolute_tolerance"        : 1e-9,
-        "max_iteration"                      : 20,
+        "max_iteration"                      : 40,
         "contact_settings"                   : {
             "mortar_type" : "ALMContactFrictional"
         }
@@ -75,7 +76,7 @@
                     "0" : ["CONTACT_Contact_slave_Auto1"]
                 },
                 "contact_type"        : "Frictional",
-                "tangent_factor"              : 2.5e-2,
+                "tangent_factor"              : 1.0,
                 "operator_threshold"          : 0.0,
                 "slip_step_reset_frequency"   : 1,
                 "search_parameters"           : {
