@@ -1,0 +1,115 @@
+{
+    "problem_data": {
+        "problem_name": "disc_spring_updated_lagrangian",
+        "parallel_type": "OpenMP",
+        "echo_level": 0,
+        "start_time": 0.0,
+        "end_time": 300.0
+    },
+    "solver_settings": {
+        "solver_type": "Static",
+        "model_part_name": "Structure",
+        "domain_size": 2,
+        "echo_level": 0,
+        "analysis_type": "non_linear",
+        "model_import_settings": {
+            "input_type": "mdpa",
+            "input_filename": "spring_updated_lagrangian"
+        },
+        "material_import_settings": {
+            "materials_filename": "StructuralMaterials.json"
+        },
+        "time_stepping": {
+            "time_step": 1.0
+        },
+        "solving_strategy_settings": {
+            "type": "arc_length",
+            "advanced_settings": {
+                "desired_iterations": 4,
+                "max_radius_factor": 1.0,
+                "min_radius_factor": 0.01,
+                "loads_sub_model_part_list": [
+                    "load"
+                ],
+                "loads_variable_list": [
+                    "POINT_LOAD"
+                ]
+            }
+        },
+        "convergence_criterion": "residual_criterion",
+        "residual_relative_tolerance": 1e-07,
+        "residual_absolute_tolerance": 1e-07,
+        "max_iteration": 30,
+        "linear_solver_settings": {
+            "solver_type": "LinearSolversApplication.sparse_lu"
+        }
+    },
+    "processes": {
+        "constraints_process_list": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.support",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [
+                        false,
+                        true,
+                        true
+                    ],
+                    "value": [
+                        null,
+                        0.0,
+                        0.0
+                    ],
+                    "interval": [
+                        0.0,
+                        "End"
+                    ]
+                }
+            }
+        ],
+        "loads_process_list": [
+            {
+                "python_module": "assign_vector_variable_to_conditions_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.load",
+                    "variable_name": "POINT_LOAD",
+                    "value": [
+                        0.0,
+                        -1.0,
+                        0.0
+                    ],
+                    "interval": [
+                        0.0,
+                        "End"
+                    ]
+                }
+            }
+        ]
+    },
+    "output_processes": {
+        "vtk_output": [
+            {
+                "python_module": "vtk_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure",
+                    "output_control_type": "step",
+                    "output_interval": 5,
+                    "file_format": "binary",
+                    "output_sub_model_parts": false,
+                    "output_path": "vtk_output_updated_lagrangian",
+                    "nodal_solution_step_data_variables": [
+                        "DISPLACEMENT",
+                        "REACTION"
+                    ],
+                    "gauss_point_variables_extrapolated_to_nodes": [
+                        "VON_MISES_STRESS"
+                    ]
+                }
+            }
+        ]
+    }
+}

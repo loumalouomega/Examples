@@ -1,0 +1,19 @@
+{
+    "properties": [
+        {
+            "model_part_name": "Structure.structure",
+            "properties_id": 1,
+            "Material": {
+                "constitutive_law": {
+                    "name": "LinearElasticAxisym2DLaw"
+                },
+                "Variables": {
+                    "DENSITY": 7.85e-09,
+                    "YOUNG_MODULUS": 206000.0,
+                    "POISSON_RATIO": 0.3
+                },
+                "Tables": {}
+            }
+        }
+    ]
+}
