@@ -109,7 +109,7 @@
                     "assume_master_slave"         : {"0":["Parts_Parts_Auto1"]},
                     "contact_model_part"          : {"0":["CONTACT_Contact_Auto1"]},
                     "contact_type"                : "FrictionlessComponents",
-                    "advance_ALM_parameters" : {
+                    "advanced_ALM_parameters" : {
                         "stiffness_factor"            : 10.0
                     }
                 }
