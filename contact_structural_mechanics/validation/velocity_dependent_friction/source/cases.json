@@ -1,0 +1,56 @@
+{
+    "curve_static_dynamic" : {
+        "frictional_law"   : "StaticDynamicCoulomb",
+        "parameters"       : {"STATIC_FRICTION_COEFFICIENT" : 0.4, "DYNAMIC_FRICTION_COEFFICIENT" : 0.2, "FRICTION_DECAY_COEFFICIENT" : 10.0},
+        "solver_type"      : "Static",
+        "spring_stiffness" : 1.0e10,
+        "time_stepping"    : {"time_step" : 6.0e-4},
+        "end_time"         : 0.12,
+        "loading"          : [["5.0e-5*(exp(t/0.02)-1.0)", 0.0, "End"]]
+    },
+    "curve_stribeck" : {
+        "frictional_law"   : "Stribeck",
+        "parameters"       : {"STATIC_FRICTION_COEFFICIENT" : 0.4, "DYNAMIC_FRICTION_COEFFICIENT" : 0.2, "STRIBECK_VELOCITY" : 0.05, "VISCOUS_FRICTION_COEFFICIENT" : 0.1},
+        "solver_type"      : "Static",
+        "spring_stiffness" : 1.0e10,
+        "time_stepping"    : {"time_step" : 6.0e-4},
+        "end_time"         : 0.12,
+        "loading"          : [["5.0e-5*(exp(t/0.02)-1.0)", 0.0, "End"]]
+    },
+    "curve_lugre" : {
+        "frictional_law"   : "LuGre",
+        "parameters"       : {"STATIC_FRICTION_COEFFICIENT" : 0.4, "DYNAMIC_FRICTION_COEFFICIENT" : 0.2, "STRIBECK_VELOCITY" : 0.05, "VISCOUS_FRICTION_COEFFICIENT" : 0.0, "BRISTLE_STIFFNESS" : 1.0e4, "BRISTLE_DAMPING" : 10.0},
+        "solver_type"      : "Static",
+        "spring_stiffness" : 1.0e10,
+        "time_stepping"    : {"time_step" : 1.0e-3},
+        "end_time"         : 0.34,
+        "loading"          : [["5.0e-5*(exp(t/0.05)-1.0)", 0.0, "End"]]
+    },
+    "rate_and_state" : {
+        "frictional_law"   : "RateAndState",
+        "parameters"       : {"FRICTION_COEFFICIENT" : 0.6, "RATE_STATE_DIRECT_EFFECT" : 0.01, "RATE_STATE_EVOLUTION_EFFECT" : 0.015, "REFERENCE_SLIP_VELOCITY" : 1.0e-6, "FRICTION_CRITICAL_SLIP" : 1.0e-5, "MINIMUM_SLIP_VELOCITY" : 1.0e-9},
+        "solver_type"      : "Static",
+        "spring_stiffness" : 2.0e8,
+        "time_stepping"    : {"time_step_table" : [[0.0, 0.5], [9.9999, 0.5], [10.0, 0.2], [99.9999, 0.2], [100.0, 0.05], [129.9999, 0.05], [130.0, 0.2], [200.0, 0.2]]},
+        "end_time"         : 200.0,
+        "loading"          : [["2.94e-5*t", 0.0, 10.0], ["2.94e-4+1.0e-6*(t-10.0)", 10.0, 100.0], ["3.84e-4+1.0e-5*(t-100.0)", 100.0, 130.0], ["6.84e-4+1.0e-6*(t-130.0)", 130.0, "End"]]
+    },
+    "stick_slip_lugre" : {
+        "frictional_law"   : "LuGre",
+        "parameters"       : {"STATIC_FRICTION_COEFFICIENT" : 0.4, "DYNAMIC_FRICTION_COEFFICIENT" : 0.2, "STRIBECK_VELOCITY" : 0.05, "VISCOUS_FRICTION_COEFFICIENT" : 0.0, "BRISTLE_STIFFNESS" : 1.0e4, "BRISTLE_DAMPING" : 10.0},
+        "solver_type"      : "Dynamic",
+        "spring_stiffness" : 4.0e6,
+        "time_stepping"    : {"time_step" : 2.0e-4},
+        "end_time"         : 0.4,
+        "loading"          : [["0.0", 0.0, 0.01], ["0.1*(t-0.01)", 0.01, "End"]]
+    },
+    "stick_slip_static_dynamic" : {
+        "frictional_law"   : "StaticDynamicCoulomb",
+        "parameters"       : {"STATIC_FRICTION_COEFFICIENT" : 0.4, "DYNAMIC_FRICTION_COEFFICIENT" : 0.2, "FRICTION_DECAY_COEFFICIENT" : 10.0},
+        "solver_type"      : "Dynamic",
+        "spring_stiffness" : 4.0e6,
+        "time_stepping"    : {"time_step" : 2.0e-4},
+        "end_time"         : 0.4,
+        "loading"          : [["0.0", 0.0, 0.01], ["0.1*(t-0.01)", 0.01, "End"]]
+    }
+}
