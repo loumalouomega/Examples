@@ -1,0 +1,86 @@
+{
+    "problem_data"    : {
+        "problem_name"  : "fretting_wear",
+        "parallel_type" : "OpenMP",
+        "echo_level"    : 0,
+        "start_time"    : 0.0,
+        "end_time"      : 11.0
+    },
+    "solver_settings" : {
+        "solver_type"                     : "Static",
+        "model_part_name"                 : "Structure",
+        "domain_size"                     : 2,
+        "echo_level"                      : 0,
+        "analysis_type"                   : "non_linear",
+        "model_import_settings"           : {
+            "input_type"     : "mdpa",
+            "input_filename" : "fretting_wear"
+        },
+        "material_import_settings"        : {
+            "materials_filename" : "StructuralMaterials.json"
+        },
+        "time_stepping"                   : {
+            "time_step" : 0.025
+        },
+        "convergence_criterion"           : "contact_residual_criterion",
+        "displacement_relative_tolerance" : 1.0e-6,
+        "displacement_absolute_tolerance" : 1.0e-12,
+        "residual_relative_tolerance"     : 1.0e-6,
+        "residual_absolute_tolerance"     : 1.0e-4,
+        "max_iteration"                   : 30,
+        "buffer_size"                     : 3,
+        "contact_settings"                : {
+            "mortar_type" : "ALMContactFrictional"
+        }
+    },
+    "processes"       : {
+        "constraints_process_list" : [{
+            "python_module" : "assign_vector_variable_process",
+            "kratos_module" : "KratosMultiphysics",
+            "Parameters"    : {
+                "model_part_name" : "Structure.SpecimenBottom",
+                "variable_name"   : "DISPLACEMENT",
+                "value"           : [0.0, 0.0, 0.0],
+                "interval"        : [0.0, "End"]
+            }
+        },{
+            "python_module" : "assign_vector_variable_process",
+            "kratos_module" : "KratosMultiphysics",
+            "Parameters"    : {
+                "model_part_name" : "Structure.PadTop",
+                "variable_name"   : "DISPLACEMENT",
+                "value"           : [0.0, "-2.5e-6*t", 0.0],
+                "interval"        : [0.0, 1.0]
+            }
+        },{
+            "python_module" : "assign_vector_variable_process",
+            "kratos_module" : "KratosMultiphysics",
+            "Parameters"    : {
+                "model_part_name" : "Structure.PadTop",
+                "variable_name"   : "DISPLACEMENT",
+                "value"           : ["1.0e-5*sin(2*pi*(t-1.0))", -2.5e-6, 0.0],
+                "interval"        : [1.0, "End"]
+            }
+        }],
+        "contact_process_list"     : [{
+            "python_module" : "alm_contact_process",
+            "kratos_module" : "KratosMultiphysics.ContactStructuralMechanicsApplication",
+            "Parameters"    : {
+                "model_part_name"            : "Structure",
+                "contact_model_part"         : {"0" : ["PadSurface", "SpecimenSurface"]},
+                "assume_master_slave"        : {"0" : ["PadSurface"]},
+                "contact_type"               : "Frictional",
+                "tangent_factor"             : 1.0,
+                "frictional_law"             : "WearCoulomb",
+                "frictional_law_parameters"  : {
+                    "0" : {
+                        "FRICTION_COEFFICIENT"      : 0.3,
+                        "WORN_FRICTION_COEFFICIENT" : 0.6,
+                        "FRICTION_CRITICAL_WORK"    : 5.0e4,
+                        "ARCHARD_WEAR_COEFFICIENT"  : 1.0e-13
+                    }
+                }
+            }
+        }]
+    }
+}
