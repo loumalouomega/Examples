@@ -55,6 +55,12 @@ Unit tests should *not* be uploaded to this repository. Please put them in the `
 - [Membrane Hemisphere Verification and Eigenvalue Computation](structural_mechanics/validation/membrane_hemisphere/README.md)
 - [Membrane Catenoid Form-Finding](structural_mechanics/validation/catenoid_formfinding/README.md)
 - [Membrane Four Point Sail Form-Finding](structural_mechanics/validation/four_point_sail_formfinding/README.md)
+- [Hinged Cylindrical Panel with Snap-Back (Solid-Shell Elements)](structural_mechanics/validation/solid_shell_hinged_panel_snap_back/README.md)
+- [Slit Annular Plate with a Line Load (Solid-Shell Elements)](structural_mechanics/validation/solid_shell_slit_annular_plate/README.md)
+- [Disc Spring Snap-Through (Axisymmetric Elements)](structural_mechanics/validation/disc_spring_snap_through/README.md)
+- [Inflation of a Thick Rubber Sphere (Q1P0 Mixed Element)](structural_mechanics/validation/rubber_sphere_inflation/README.md)
+- [Elastoplastic Strip with Large Rotations (Updated and Total Lagrangian)](structural_mechanics/validation/elastoplastic_strip_large_rotation/README.md)
+- [Adjoint Shape Sensitivity with Follower Pressure and Large Displacements](structural_mechanics/validation/adjoint_shape_sensitivity_follower_pressure/README.md)
 
 ## Contact Structural Mechanics
 
