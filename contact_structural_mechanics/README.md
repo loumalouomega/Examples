@@ -27,6 +27,7 @@ The Examples are continously updated and extended
 - [Self-contact](use_cases/self_contact/README.md)
 - [Fretting wear](use_cases/fretting_wear/README.md)
 - [Thermo-mechanical brake](use_cases/thermal_brake/README.md)
+- [Block sliding over two materials](use_cases/sliding_over_materials/README.md)
 
 
 

@@ -1,0 +1,81 @@
+{
+    "problem_data"    : {
+        "problem_name"  : "sliding_over_materials",
+        "parallel_type" : "OpenMP",
+        "echo_level"    : 0,
+        "start_time"    : 0.0,
+        "end_time"      : 189.0
+    },
+    "solver_settings" : {
+        "solver_type"                     : "Static",
+        "model_part_name"                 : "Structure",
+        "domain_size"                     : 2,
+        "echo_level"                      : 0,
+        "analysis_type"                   : "non_linear",
+        "model_import_settings"           : {
+            "input_type"     : "mdpa",
+            "input_filename" : "sliding_over_materials"
+        },
+        "material_import_settings"        : {
+            "materials_filename" : "StructuralMaterials.json"
+        },
+        "time_stepping"                   : {
+            "time_step" : 1.0
+        },
+        "convergence_criterion"           : "contact_residual_criterion",
+        "displacement_relative_tolerance" : 1.0e-6,
+        "displacement_absolute_tolerance" : 1.0e-12,
+        "residual_relative_tolerance"     : 1.0e-6,
+        "residual_absolute_tolerance"     : 1.0e-4,
+        "max_iteration"                   : 30,
+        "buffer_size"                     : 3,
+        "contact_settings"                : {
+            "mortar_type" : "ALMContactFrictional"
+        }
+    },
+    "processes"       : {
+        "constraints_process_list" : [{
+            "python_module" : "assign_vector_variable_process",
+            "kratos_module" : "KratosMultiphysics",
+            "Parameters"    : {
+                "model_part_name" : "Structure.StripBottom",
+                "variable_name"   : "DISPLACEMENT",
+                "value"           : [0.0, 0.0, 0.0],
+                "interval"        : [0.0, "End"]
+            }
+        },{
+            "python_module" : "assign_vector_variable_process",
+            "kratos_module" : "KratosMultiphysics",
+            "Parameters"    : {
+                "model_part_name" : "Structure.BlockTop",
+                "variable_name"   : "DISPLACEMENT",
+                "value"           : [0.0, "-5.0e-6*t", 0.0],
+                "interval"        : [0.0, 1.0]
+            }
+        },{
+            "python_module" : "assign_vector_variable_process",
+            "kratos_module" : "KratosMultiphysics",
+            "Parameters"    : {
+                "model_part_name" : "Structure.BlockTop",
+                "variable_name"   : "DISPLACEMENT",
+                "value"           : ["5.0e-4*(t-1.0)", -5.0e-6, 0.0],
+                "interval"        : [1.0, "End"]
+            }
+        }],
+        "contact_process_list"     : [{
+            "python_module" : "alm_contact_process",
+            "kratos_module" : "KratosMultiphysics.ContactStructuralMechanicsApplication",
+            "Parameters"    : {
+                "model_part_name"            : "Structure",
+                "contact_model_part"         : {"0" : ["BlockSurface", "StripSurface"]},
+                "assume_master_slave"        : {"0" : ["BlockSurface"]},
+                "contact_type"               : "Frictional",
+                "tangent_factor"             : 1.0,
+                "tribology"                  : {
+                    "filename"           : "Tribology.json",
+                    "materials_filename" : "StructuralMaterials.json"
+                }
+            }
+        }]
+    }
+}

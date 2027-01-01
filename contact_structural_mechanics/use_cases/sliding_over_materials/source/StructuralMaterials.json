@@ -1,0 +1,55 @@
+{
+    "properties" : [
+    {
+        "model_part_name" : "Structure.Steel",
+        "properties_id"   : 1,
+        "Material"        : {
+            "name"             : "Steel",
+            "constitutive_law" : {
+                "name" : "LinearElasticPlaneStrain2DLaw"
+            },
+            "Variables"        : {
+                "DENSITY"       : 7850.0,
+                "YOUNG_MODULUS" : 2.1e11,
+                "POISSON_RATIO" : 0.3,
+                "THICKNESS"     : 1.0
+            },
+            "Tables"           : {}
+        }
+    },
+    {
+        "model_part_name" : "Structure.Aluminium",
+        "properties_id"   : 2,
+        "Material"        : {
+            "name"             : "Aluminium",
+            "constitutive_law" : {
+                "name" : "LinearElasticPlaneStrain2DLaw"
+            },
+            "Variables"        : {
+                "DENSITY"       : 2700.0,
+                "YOUNG_MODULUS" : 7.0e10,
+                "POISSON_RATIO" : 0.33,
+                "THICKNESS"     : 1.0
+            },
+            "Tables"           : {}
+        }
+    },
+    {
+        "model_part_name" : "Structure.Block",
+        "properties_id"   : 3,
+        "Material"        : {
+            "name"             : "Polymer",
+            "constitutive_law" : {
+                "name" : "LinearElasticPlaneStrain2DLaw"
+            },
+            "Variables"        : {
+                "DENSITY"       : 1200.0,
+                "YOUNG_MODULUS" : 3.0e9,
+                "POISSON_RATIO" : 0.35,
+                "THICKNESS"     : 1.0
+            },
+            "Tables"           : {}
+        }
+    }
+    ]
+}

@@ -69,6 +69,7 @@ Unit tests should *not* be uploaded to this repository. Please put them in the `
 - [Self-contact](contact_structural_mechanics/use_cases/self_contact/README.md)
 - [Fretting wear](contact_structural_mechanics/use_cases/fretting_wear/README.md)
 - [Thermo-mechanical brake](contact_structural_mechanics/use_cases/thermal_brake/README.md)
+- [Block sliding over two materials](contact_structural_mechanics/use_cases/sliding_over_materials/README.md)
 
 **Validation**
 - [Double arch contact benchmark](contact_structural_mechanics/validation/double_arch/README.md)

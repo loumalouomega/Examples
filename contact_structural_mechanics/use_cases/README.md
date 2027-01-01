@@ -12,3 +12,4 @@ This folder contains the use cases:
 - [Self-contact](self_contact/README.md)
 - [Fretting wear](fretting_wear/README.md)
 - [Thermo-mechanical brake](thermal_brake/README.md)
+- [Block sliding over two materials](sliding_over_materials/README.md)
