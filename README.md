@@ -67,6 +67,8 @@ Unit tests should *not* be uploaded to this repository. Please put them in the `
 - [Arc block](contact_structural_mechanics/use_cases/arc_block/README.md)
 - [Gears](contact_structural_mechanics/use_cases/gears/README.md)
 - [Self-contact](contact_structural_mechanics/use_cases/self_contact/README.md)
+- [Fretting wear](contact_structural_mechanics/use_cases/fretting_wear/README.md)
+- [Thermo-mechanical brake](contact_structural_mechanics/use_cases/thermal_brake/README.md)
 
 **Validation**
 - [Double arch contact benchmark](contact_structural_mechanics/validation/double_arch/README.md)
@@ -74,6 +76,8 @@ Unit tests should *not* be uploaded to this repository. Please put them in the `
 - [Full Hertz benchmark](contact_structural_mechanics/validation/hertz_full/README.md)
 - [Shallow ironing](contact_structural_mechanics/validation/shallow_ironing_3D/README.md)
 - [Press fit](contact_structural_mechanics/validation/press_fit/README.md)
+- [Velocity dependent friction](contact_structural_mechanics/validation/velocity_dependent_friction/README.md)
+- [Anisotropic friction](contact_structural_mechanics/validation/anisotropic_friction/README.md)
 
 ## Conjugate Heat Transfer (CHT)
 

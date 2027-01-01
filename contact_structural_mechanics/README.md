@@ -12,6 +12,8 @@ The Examples are continously updated and extended
 - [Full Hertz benchmark](validation/hertz_full/README.md)
 - [Shallow ironing](validation/shallow_ironing_3D/README.md)
 - [Press fit](validation/press_fit/README.md)
+- [Velocity dependent friction](validation/velocity_dependent_friction/README.md)
+- [Anisotropic friction](validation/anisotropic_friction/README.md)
 
 ## Use Cases
 
@@ -23,6 +25,8 @@ The Examples are continously updated and extended
 - [Arc block](use_cases/arc_block/README.md)
 - [Gears](use_cases/gears/README.md)
 - [Self-contact](use_cases/self_contact/README.md)
+- [Fretting wear](use_cases/fretting_wear/README.md)
+- [Thermo-mechanical brake](use_cases/thermal_brake/README.md)
 
 
 

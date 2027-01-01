@@ -7,3 +7,5 @@ This folder contains the validation cases:
 - [Full Hertz benchmark](hertz_full/README.md)
 - [Shallow ironing](shallow_ironing_3D/README.md)
 - [Press fit](press_fit/README.md)
+- [Velocity dependent friction](velocity_dependent_friction/README.md)
+- [Anisotropic friction](anisotropic_friction/README.md)

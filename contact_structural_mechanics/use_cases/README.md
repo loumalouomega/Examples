@@ -10,3 +10,5 @@ This folder contains the use cases:
 - [Arc block](arc_block/README.md)
 - [Gears](gears/README.md)
 - [Self-contact](self_contact/README.md)
+- [Fretting wear](fretting_wear/README.md)
+- [Thermo-mechanical brake](thermal_brake/README.md)
