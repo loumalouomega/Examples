@@ -1,0 +1,19 @@
+{
+    "properties": [
+        {
+            "model_part_name": "Structure.structure",
+            "properties_id": 1,
+            "Material": {
+                "constitutive_law": {
+                    "name": "LinearElastic3DLaw"
+                },
+                "Variables": {
+                    "DENSITY": 1.1e-09,
+                    "YOUNG_MODULUS": 2000.0,
+                    "POISSON_RATIO": 0.35
+                },
+                "Tables": {}
+            }
+        }
+    ]
+}

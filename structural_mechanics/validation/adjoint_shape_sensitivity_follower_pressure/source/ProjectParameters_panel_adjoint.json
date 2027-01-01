@@ -1,0 +1,111 @@
+{
+    "problem_data": {
+        "problem_name": "panel_adjoint",
+        "parallel_type": "OpenMP",
+        "echo_level": 0,
+        "start_time": 0.0,
+        "end_time": 1.0
+    },
+    "solver_settings": {
+        "solver_type": "adjoint_static",
+        "model_part_name": "Structure",
+        "domain_size": 3,
+        "echo_level": 0,
+        "analysis_type": "linear",
+        "model_import_settings": {
+            "input_type": "mdpa",
+            "input_filename": "panel"
+        },
+        "material_import_settings": {
+            "materials_filename": "StructuralMaterials_panel.json"
+        },
+        "time_stepping": {
+            "time_step": 1.0
+        },
+        "linear_solver_settings": {
+            "solver_type": "LinearSolversApplication.sparse_lu"
+        },
+        "compute_reactions": false,
+        "move_mesh_flag": false,
+        "response_function_settings": {
+            "response_type": "adjoint_nodal_displacement",
+            "gradient_mode": "semi_analytic",
+            "step_size": 1e-05,
+            "response_part_name": "traced_node",
+            "direction": [
+                0.0,
+                0.0,
+                1.0
+            ],
+            "traced_dof": "DISPLACEMENT"
+        },
+        "sensitivity_settings": {
+            "nodal_solution_step_sensitivity_variables": [
+                "SHAPE_SENSITIVITY"
+            ],
+            "build_mode": "static"
+        }
+    },
+    "processes": {
+        "constraints_process_list": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.clamped",
+                    "variable_name": "ADJOINT_DISPLACEMENT",
+                    "constrained": [
+                        true,
+                        true,
+                        true
+                    ],
+                    "value": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "interval": [
+                        0.0,
+                        "End"
+                    ]
+                }
+            }
+        ],
+        "loads_process_list": [
+            {
+                "python_module": "assign_scalar_variable_to_conditions_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.pressure",
+                    "variable_name": "PRESSURE",
+                    "value": -0.06,
+                    "interval": [
+                        0.0,
+                        "End"
+                    ]
+                }
+            }
+        ]
+    },
+    "output_processes": {
+        "vtk_output": [
+            {
+                "python_module": "vtk_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure",
+                    "output_control_type": "step",
+                    "output_interval": 1,
+                    "file_format": "binary",
+                    "output_sub_model_parts": false,
+                    "output_path": "vtk_output_panel_adjoint",
+                    "nodal_solution_step_data_variables": [
+                        "DISPLACEMENT",
+                        "ADJOINT_DISPLACEMENT",
+                        "SHAPE_SENSITIVITY"
+                    ]
+                }
+            }
+        ]
+    }
+}
