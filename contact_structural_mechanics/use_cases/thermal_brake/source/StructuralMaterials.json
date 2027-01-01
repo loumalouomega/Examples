@@ -1,0 +1,36 @@
+{
+    "properties" : [
+    {
+        "model_part_name" : "Structure.Rail",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "LinearElasticPlaneStrain2DLaw"
+            },
+            "Variables"        : {
+                "DENSITY"       : 7200.0,
+                "YOUNG_MODULUS" : 2.1e11,
+                "POISSON_RATIO" : 0.3,
+                "THICKNESS"     : 1.0
+            },
+            "Tables"           : {}
+        }
+    },
+    {
+        "model_part_name" : "Structure.Pad",
+        "properties_id"   : 2,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "LinearElasticPlaneStrain2DLaw"
+            },
+            "Variables"        : {
+                "DENSITY"       : 3000.0,
+                "YOUNG_MODULUS" : 1.0e9,
+                "POISSON_RATIO" : 0.3,
+                "THICKNESS"     : 1.0
+            },
+            "Tables"           : {}
+        }
+    }
+    ]
+}

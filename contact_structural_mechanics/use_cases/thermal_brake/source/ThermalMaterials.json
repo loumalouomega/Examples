@@ -1,0 +1,28 @@
+{
+    "properties" : [
+    {
+        "model_part_name" : "ThermalModelPart.Rail",
+        "properties_id"   : 1,
+        "Material"        : {
+            "Variables"        : {
+                "DENSITY"       : 7200.0,
+                "CONDUCTIVITY"  : 50.0,
+                "SPECIFIC_HEAT" : 500.0
+            },
+            "Tables"           : {}
+        }
+    },
+    {
+        "model_part_name" : "ThermalModelPart.Pad",
+        "properties_id"   : 2,
+        "Material"        : {
+            "Variables"        : {
+                "DENSITY"       : 3000.0,
+                "CONDUCTIVITY"  : 10.0,
+                "SPECIFIC_HEAT" : 900.0
+            },
+            "Tables"           : {}
+        }
+    }
+    ]
+}

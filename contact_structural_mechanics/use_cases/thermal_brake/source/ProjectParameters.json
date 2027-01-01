@@ -1,0 +1,96 @@
+{
+    "problem_data"    : {
+        "problem_name"  : "thermal_brake",
+        "parallel_type" : "OpenMP",
+        "echo_level"    : 0,
+        "start_time"    : 0.0,
+        "end_time"      : 0.2
+    },
+    "solver_settings" : {
+        "solver_type"                : "KratosMultiphysics.ContactStructuralMechanicsApplication.contact_thermo_mechanical_solver",
+        "domain_size"                : 2,
+        "time_stepping"              : {
+            "time_step_table" : [[0.0, 1.0e-5], [2.0e-4, 1.0e-5], [1.0e-3, 2.0e-4], [1.0, 2.0e-4]]
+        },
+        "frictional_heat_partition"  : 0.15,
+        "coupling_settings"          : {
+            "max_iteration"                   : 20,
+            "temperature_relative_tolerance"  : 1.0e-4,
+            "displacement_relative_tolerance" : 1.0e-5
+        },
+        "structural_solver_settings" : {
+            "solver_type"                     : "Static",
+            "model_part_name"                 : "Structure",
+            "domain_size"                     : 2,
+            "echo_level"                      : 0,
+            "analysis_type"                   : "non_linear",
+            "model_import_settings"           : {
+                "input_type"     : "mdpa",
+                "input_filename" : "thermal_brake"
+            },
+            "material_import_settings"        : {
+                "materials_filename" : "StructuralMaterials.json"
+            },
+            "convergence_criterion"           : "contact_residual_criterion",
+            "displacement_relative_tolerance" : 1.0e-5,
+            "displacement_absolute_tolerance" : 1.0e-9,
+            "residual_relative_tolerance"     : 1.0e-5,
+            "residual_absolute_tolerance"     : 1.0e-1,
+            "max_iteration"                   : 30,
+            "buffer_size"                     : 3,
+            "contact_settings"                : {
+                "mortar_type" : "ALMContactFrictional"
+            }
+        },
+        "thermal_solver_settings"    : {
+            "solver_type"              : "Transient",
+            "analysis_type"            : "linear",
+            "model_part_name"          : "ThermalModelPart",
+            "domain_size"              : 2,
+            "transient_parameters"     : {
+                "dynamic_tau"                     : 1.0,
+                "theta"                           : 1.0,
+                "cross_wind_stabilization_factor" : 0.0
+            },
+            "model_import_settings"    : {
+                "input_type" : "use_input_model_part"
+            },
+            "material_import_settings" : {
+                "materials_filename" : "ThermalMaterials.json"
+            }
+        }
+    },
+    "processes"       : {
+        "constraints_process_list" : [{
+            "python_module" : "assign_vector_variable_process",
+            "kratos_module" : "KratosMultiphysics",
+            "Parameters"    : {
+                "model_part_name" : "Structure.PadBack",
+                "variable_name"   : "DISPLACEMENT",
+                "value"           : [0.0, "-t", 0.0],
+                "interval"        : [0.0, 1.0e-4]
+            }
+        },{
+            "python_module" : "assign_vector_variable_process",
+            "kratos_module" : "KratosMultiphysics",
+            "Parameters"    : {
+                "model_part_name" : "Structure.PadBack",
+                "variable_name"   : "DISPLACEMENT",
+                "value"           : [0.0, -1.0e-4, 0.0],
+                "interval"        : [1.0e-4, "End"]
+            }
+        }],
+        "contact_process_list"     : [{
+            "python_module" : "alm_contact_process",
+            "kratos_module" : "KratosMultiphysics.ContactStructuralMechanicsApplication",
+            "Parameters"    : {
+                "model_part_name"            : "Structure",
+                "contact_model_part"         : {"0" : ["PadSurface", "RailSurface"]},
+                "assume_master_slave"        : {"0" : ["PadSurface"]},
+                "contact_type"               : "Frictional",
+                "tangent_factor"             : 1.0,
+                "slip_step_reset_frequency"  : 0
+            }
+        }]
+    }
+}
