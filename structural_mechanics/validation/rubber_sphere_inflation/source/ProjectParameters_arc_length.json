@@ -1,10 +1,10 @@
 {
     "problem_data": {
-        "problem_name": "rubber_sphere_stable_branch",
+        "problem_name": "rubber_sphere_arc_length",
         "parallel_type": "OpenMP",
         "echo_level": 0,
         "start_time": 0.0,
-        "end_time": 1.0
+        "end_time": 200.0
     },
     "solver_settings": {
         "solver_type": "Static",
@@ -20,7 +20,7 @@
             "materials_filename": "StructuralMaterials.json"
         },
         "time_stepping": {
-            "time_step": 0.05
+            "time_step": 1.0
         },
         "convergence_criterion": "residual_criterion",
         "residual_relative_tolerance": 1e-07,
@@ -28,6 +28,20 @@
         "max_iteration": 20,
         "linear_solver_settings": {
             "solver_type": "LinearSolversApplication.sparse_lu"
+        },
+        "solving_strategy_settings": {
+            "type": "arc_length",
+            "advanced_settings": {
+                "desired_iterations": 5,
+                "max_radius_factor": 5.0,
+                "min_radius_factor": 0.01,
+                "loads_sub_model_part_list": [
+                    "inner_face"
+                ],
+                "loads_variable_list": [
+                    "NEGATIVE_FACE_PRESSURE"
+                ]
+            }
         }
     },
     "processes": {
@@ -107,7 +121,7 @@
                     "model_part_name": "Structure.inner_face",
                     "variable_name": "NEGATIVE_FACE_PRESSURE",
                     "constrained": false,
-                    "value": "0.073*t",
+                    "value": 0.01,
                     "interval": [
                         0.0,
                         "End"
@@ -127,7 +141,7 @@
                     "output_interval": 5,
                     "file_format": "binary",
                     "output_sub_model_parts": false,
-                    "output_path": "vtk_output_stable_branch",
+                    "output_path": "vtk_output_arc_length",
                     "nodal_solution_step_data_variables": [
                         "DISPLACEMENT",
                         "REACTION"

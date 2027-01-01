@@ -1,6 +1,6 @@
 {
     "problem_data": {
-        "problem_name": "rubber_sphere_unstable_branch",
+        "problem_name": "rubber_sphere_load_control",
         "parallel_type": "OpenMP",
         "echo_level": 0,
         "start_time": 0.0,
@@ -20,7 +20,7 @@
             "materials_filename": "StructuralMaterials.json"
         },
         "time_stepping": {
-            "time_step": 0.01
+            "time_step": 0.05
         },
         "convergence_criterion": "residual_criterion",
         "residual_relative_tolerance": 1e-07,
@@ -107,7 +107,7 @@
                     "model_part_name": "Structure.inner_face",
                     "variable_name": "NEGATIVE_FACE_PRESSURE",
                     "constrained": false,
-                    "value": "0.073-0.025*t",
+                    "value": "0.073*t",
                     "interval": [
                         0.0,
                         "End"
@@ -124,10 +124,10 @@
                 "Parameters": {
                     "model_part_name": "Structure",
                     "output_control_type": "step",
-                    "output_interval": 10,
+                    "output_interval": 5,
                     "file_format": "binary",
                     "output_sub_model_parts": false,
-                    "output_path": "vtk_output_unstable_branch",
+                    "output_path": "vtk_output_load_control",
                     "nodal_solution_step_data_variables": [
                         "DISPLACEMENT",
                         "REACTION"
