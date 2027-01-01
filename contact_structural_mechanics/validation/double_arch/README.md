@@ -72,6 +72,29 @@ The solution for the frictional case can be seen in the following animation, and
   <img src="data/solution_frictional.png" alt="Vertical  displacement comparison." style="width: 600px;"/>
 </p>
 
+### Uzawa loop
+
+`ProjectParameters_uzawa.json` and `ProjectParameters_uzawa_frictional.json` solve the structured mesh with the penalty formulation and the Uzawa loop (`uzawa_settings`) instead of the ALM. The problem has displacement DoFs only. The time step is *0.0025* seconds, and the simulation time is *0.175* and *0.14* seconds respectively. To run them, replace the name of the file in `MainKratos.py`.
+
+<p align="center">
+  <img src="data/solution_uzawa.png" alt="Displacement of the centre of the ring and reaction, with the ALM and with the Uzawa loop" style="width: 800px;"/>
+</p>
+
+Comparison with the ALM, with the same mesh and time step:
+
+| | Steps | Steps not converged | Newton iterations |
+|---|---|---|---|
+| Frictionless, ALM | 70 | 0 | 224 |
+| Frictionless, Uzawa loop | 70 | 0 | 682 |
+| Frictional, ALM | 56 | 18 | 523 |
+| Frictional, Uzawa loop | 56 | 0 | 760 |
+
+- **Accuracy:** the vertical displacement of the centre of the ring differs less than 0.35 *mm* without friction (the displacement goes from -3.4 to 60.6 *mm*) and 0.19 *mm* with friction. The reaction differs less than 0.9% of the maximum without friction, and less than 0.3% with friction.
+- **Cost:** without friction the ALM is the best option. It needs a third of the iterations. With friction the Uzawa loop needs more iterations too, but all the steps converge.
+- **Settings of the ALM with friction:** `tangent_factor` and `slip_augmentation_coefficient` equal to 1, with a maximum of 20 iterations.
+- **Penalty:** the facets are small (the units are meters), and the pressure of each facet is proportional to its area, so the loop needs a high `stiffness_factor` (1e4). With lower values (1e1 with `adaptive_penalty`, or 1e3) a Newton iteration inverts some elements during the simulation and the solution is lost.
+- **Limit:** with friction the Uzawa loop does not converge at t = 0.1475, and after this step the solution is lost. The ALM arrives to t = 0.175, with 22 of the 70 steps not converged. For this reason the simulation time of this case is *0.14* seconds.
+
 ## References
 *G. Drouet*. Méthode locale de type mortar pour le contact dans le cas de maillages incompatibles de degré élevé. DOCTORAT DE L’UNIVERSITÉ DE TOULOUSE, 2015. [https://tel.archives-ouvertes.fr/tel-01356080/document](https://tel.archives-ouvertes.fr/tel-01356080/document)
 
