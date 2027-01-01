@@ -14,6 +14,8 @@ The Examples are continously updated and extended
 - [Beam Roll Up](validation/beam_roll_up/README.md)
 - [Truss Two-Bar-Truss Snapthrough](validation/truss_snap_through/README.md)
 - [Two-Dimensional Circular Truss-Arch Snapthrough](validation/two_dimensional_circular_truss_arch_snapthrough/README.md)
+- [Axisymmetric thick-walled cylinder in large strains](validation/axisymmetric_thick_cylinder/README.md)
+- [Axisymmetric circular plate with large deflections](validation/axisymmetric_circular_plate/README.md)
 
 ## Use Cases
 - [Disk subjected to centrifugal force - periodic boundary conditions](use_cases/periodic_bc_example/README.md)

@@ -1,0 +1,101 @@
+{
+    "problem_data": {
+        "problem_name": "solid",
+        "parallel_type": "OpenMP",
+        "start_time": 0.0,
+        "end_time": 0.99999,
+        "echo_level": 0
+    },
+    "solver_settings": {
+        "solver_type": "Static",
+        "model_part_name": "Structure",
+        "domain_size": 3,
+        "echo_level": 1,
+        "analysis_type": "non_linear",
+        "model_import_settings": {
+            "input_type": "mdpa",
+            "input_filename": "solid"
+        },
+        "material_import_settings": {
+            "materials_filename": "solid_materials.json"
+        },
+        "time_stepping": {
+            "time_step": 0.1
+        },
+        "convergence_criterion": "residual_criterion",
+        "residual_relative_tolerance": 1e-08,
+        "residual_absolute_tolerance": 1e-06,
+        "max_iteration": 40,
+        "linear_solver_settings": {
+            "solver_type": "LinearSolversApplication.sparse_lu"
+        }
+    },
+    "processes": {
+        "constraints_process_list": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.Fixed_axial",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [false, false, true],
+                    "value": [null, null, 0.0],
+                    "interval": [0.0, "End"]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.Symmetry_x",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [true, false, false],
+                    "value": [0.0, null, null],
+                    "interval": [0.0, "End"]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.Symmetry_y",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [false, true, false],
+                    "value": [null, 0.0, null],
+                    "interval": [0.0, "End"]
+                }
+            }
+        ],
+        "loads_process_list": [
+            {
+                "python_module": "assign_scalar_variable_to_conditions_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignScalarVariableToConditionsProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.Inner_surface",
+                    "variable_name": "POSITIVE_FACE_PRESSURE",
+                    "value": "1.0e5*t",
+                    "interval": [0.0, "End"]
+                }
+            }
+        ]
+    },
+    "output_processes": {
+        "vtk_output": [
+            {
+                "python_module": "vtk_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "VtkOutputProcess",
+                "Parameters": {
+                    "model_part_name": "Structure",
+                    "output_path": "vtk_output_solid",
+                    "nodal_solution_step_data_variables": ["DISPLACEMENT", "REACTION"],
+                    "gauss_point_variables_extrapolated_to_nodes": ["VON_MISES_STRESS"]
+                }
+            }
+        ]
+    }
+}

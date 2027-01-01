@@ -12,6 +12,8 @@ The Examples are continously updated and extended
 - [Full Hertz benchmark](validation/hertz_full/README.md)
 - [Shallow ironing](validation/shallow_ironing_3D/README.md)
 - [Press fit](validation/press_fit/README.md)
+- [Axisymmetric Hertz benchmark](validation/hertz_axisymmetric/README.md)
+- [Axisymmetric shrink fit](validation/shrink_fit_axisymmetric/README.md)
 
 ## Use Cases
 

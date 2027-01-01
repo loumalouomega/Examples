@@ -1,0 +1,122 @@
+{
+    "problem_data": {
+        "problem_name": "shrink_fit",
+        "parallel_type": "OpenMP",
+        "start_time": 0.0,
+        "end_time": 12.9999,
+        "echo_level": 0
+    },
+    "solver_settings": {
+        "solver_type": "Static",
+        "model_part_name": "Structure",
+        "domain_size": 2,
+        "echo_level": 1,
+        "analysis_type": "non_linear",
+        "buffer_size": 3,
+        "model_import_settings": {
+            "input_type": "mdpa",
+            "input_filename": "shrink_fit"
+        },
+        "material_import_settings": {
+            "materials_filename": "StructuralMaterials.json"
+        },
+        "contact_settings": {
+            "mortar_type": "ALMContactFrictional"
+        },
+        "time_stepping": {
+            "time_step": 1.0
+        },
+        "convergence_criterion": "contact_residual_criterion",
+        "displacement_relative_tolerance": 0.0001,
+        "displacement_absolute_tolerance": 1e-09,
+        "residual_relative_tolerance": 0.0001,
+        "residual_absolute_tolerance": 1e-09,
+        "max_iteration": 30,
+        "linear_solver_settings": {
+            "solver_type": "LinearSolversApplication.sparse_lu"
+        }
+    },
+    "processes": {
+        "constraints_process_list": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.Symmetry_axis",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [true, false, false],
+                    "value": [0.0, null, null],
+                    "interval": [0.0, "End"]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.Hub_base",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [false, true, false],
+                    "value": [null, 0.0, null],
+                    "interval": [0.0, "End"]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.Shaft_base",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [false, true, false],
+                    "value": [null, "1.0e-5*(t-1.0) if t > 1.0 else 0.0", null],
+                    "interval": [0.0, "End"]
+                }
+            }
+        ],
+        "contact_process_list": [
+            {
+                "python_module": "alm_contact_process",
+                "kratos_module": "KratosMultiphysics.ContactStructuralMechanicsApplication",
+                "process_name": "ALMContactProcess",
+                "Parameters": {
+                    "model_part_name": "Structure",
+                    "contact_model_part": {
+                        "0": ["Contact_Part"]
+                    },
+                    "assume_master_slave": {
+                        "0": ["Parts_hub"]
+                    },
+                    "contact_type": "Frictional",
+                    "tangent_factor": 1.0,
+                    "slip_augmentation_coefficient": 1.0,
+                    "friction_coefficients": {
+                        "0": 0.15
+                    },
+                    "alternative_formulations": {
+                        "axisymmetric": true
+                    }
+                }
+            }
+        ]
+    },
+    "output_processes": {
+        "vtk_output": [
+            {
+                "python_module": "vtk_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "VtkOutputProcess",
+                "Parameters": {
+                    "model_part_name": "Structure",
+                    "output_path": "vtk_output",
+                    "save_output_files_in_folder": true,
+                    "nodal_solution_step_data_variables": ["DISPLACEMENT", "REACTION"],
+                    "nodal_data_value_variables": ["AUGMENTED_NORMAL_CONTACT_PRESSURE"],
+                    "nodal_flags": ["ACTIVE", "SLIP"],
+                    "gauss_point_variables_in_elements": ["VON_MISES_STRESS", "CAUCHY_STRESS_VECTOR"]
+                }
+            }
+        ]
+    }
+}
