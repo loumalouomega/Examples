@@ -1,0 +1,142 @@
+{
+    "analysis_stage": "KratosMultiphysics.FluidDynamicsApplication.vectorized_thermal_stage",
+    "problem_data": {
+        "problem_name": "solid_body_rotation",
+        "parallel_type": "open_mp",
+        "precision": "float64",
+        "echo_level": 0,
+        "start_time": 0.0,
+        "end_time": 1.0
+    },
+    "output_processes": {},
+    "solver_settings": {
+        "model_part_name": "ThermalModelPart",
+        "domain_size": 2,
+        "material_import_settings": {
+            "materials_filename": "Materials.json"
+        },
+        "time_scheme": "SSPRK3",
+        "time_stepping": {
+            "time_step": 0.02,
+            "max_cfl_number": 0.5
+        },
+        "thermal_settings": {
+            "enabled": true,
+            "fct": false,
+            "discontinuity_capturing": false,
+            "temperature_bounds": {
+                "check": false
+            }
+        }
+    },
+    "processes": {
+        "gravity": [],
+        "initial_conditions_process_list": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "ThermalModelPart",
+                    "variable_name": "VELOCITY",
+                    "interval": [0.0, "End"],
+                    "constrained": [false, false, false],
+                    "value": [
+                        "-2*pi*(y-0.5)",
+                        "2*pi*(x-0.5)",
+                        0.0
+                    ]
+                }
+            }
+        ],
+        "boundary_conditions_process_list": [
+            {
+                "python_module": "assign_scalar_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignScalarVariableProcess",
+                "Parameters": {
+                    "model_part_name": "ThermalModelPart.Left",
+                    "variable_name": "TEMPERATURE",
+                    "interval": [0.0, "End"],
+                    "constrained": true,
+                    "value": 0.0
+                }
+            },
+            {
+                "python_module": "assign_scalar_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignScalarVariableProcess",
+                "Parameters": {
+                    "model_part_name": "ThermalModelPart.Right",
+                    "variable_name": "TEMPERATURE",
+                    "interval": [0.0, "End"],
+                    "constrained": true,
+                    "value": 0.0
+                }
+            },
+            {
+                "python_module": "assign_scalar_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignScalarVariableProcess",
+                "Parameters": {
+                    "model_part_name": "ThermalModelPart.Bottom",
+                    "variable_name": "TEMPERATURE",
+                    "interval": [0.0, "End"],
+                    "constrained": true,
+                    "value": 0.0
+                }
+            },
+            {
+                "python_module": "assign_scalar_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignScalarVariableProcess",
+                "Parameters": {
+                    "model_part_name": "ThermalModelPart.Top",
+                    "variable_name": "TEMPERATURE",
+                    "interval": [0.0, "End"],
+                    "constrained": true,
+                    "value": 0.0
+                }
+            }
+        ],
+        "auxiliar_process_list": []
+    },
+    "modelers": [
+        {
+            "name": "Modelers.KratosMultiphysics.ImportMDPAModeler",
+            "parameters": {
+                "input_filename": "unit_square_128x128",
+                "model_part_name": "ThermalModelPart"
+            }
+        },
+        {
+            "name": "Modelers.KratosMultiphysics.CreateEntitiesFromGeometriesModeler",
+            "parameters": {
+                "elements_list": [
+                    {
+                        "model_part_name": "ThermalModelPart.Fluid",
+                        "element_name": "Element2D3N"
+                    }
+                ],
+                "conditions_list": [
+                    {
+                        "model_part_name": "ThermalModelPart.Left",
+                        "condition_name": "LineCondition2D2N"
+                    },
+                    {
+                        "model_part_name": "ThermalModelPart.Right",
+                        "condition_name": "LineCondition2D2N"
+                    },
+                    {
+                        "model_part_name": "ThermalModelPart.Bottom",
+                        "condition_name": "LineCondition2D2N"
+                    },
+                    {
+                        "model_part_name": "ThermalModelPart.Top",
+                        "condition_name": "LineCondition2D2N"
+                    }
+                ]
+            }
+        }
+    ]
+}

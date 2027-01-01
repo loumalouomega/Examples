@@ -1,0 +1,240 @@
+{
+    "analysis_stage": "KratosMultiphysics.FluidDynamicsApplication.vectorized_cfd_stage",
+    "problem_data": {
+        "problem_name": "layered_packed_bed",
+        "parallel_type": "open_mp",
+        "precision": "float64",
+        "echo_level": 0,
+        "start_time": 0.0,
+        "end_time": 20.0
+    },
+    "output_processes": {
+        "gid_output": [
+            {
+                "python_module": "gid_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "GiDOutputProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart",
+                    "output_name": "gid_output/packed_bed",
+                    "postprocess_parameters": {
+                        "result_file_configuration": {
+                            "gidpost_flags": {
+                                "GiDPostMode": "GiD_PostBinary",
+                                "WriteDeformedMeshFlag": "WriteDeformed",
+                                "WriteConditionsFlag": "WriteConditions",
+                                "MultiFileFlag": "SingleFile"
+                            },
+                            "file_label": "time",
+                            "output_control_type": "step",
+                            "output_interval": 25,
+                            "body_output": true,
+                            "node_output": false,
+                            "skin_output": false,
+                            "plane_output": [],
+                            "nodal_results": ["VELOCITY", "PRESSURE", "TEMPERATURE", "MIXTURE_FRACTION"],
+                            "gauss_point_results": []
+                        },
+                        "point_data_configuration": []
+                    }
+                }
+            }
+        ]
+    },
+    "solver_settings": {
+        "model_part_name": "FluidModelPart",
+        "domain_size": 2,
+        "material_import_settings": {
+            "materials_filename": "Materials.json"
+        },
+        "weak_compressibility": false,
+        "time_scheme": "SSPRK3",
+        "startup_time": 0.02,
+        "startup_time_scheme": "SSPRK3",
+        "linear_solver_settings": {
+            "max_iteration": 1000,
+            "tolerance": 1e-06,
+            "warm_start": true
+        },
+        "time_stepping": {
+            "time_step": 0.02,
+            "max_cfl_number": 0.5,
+            "max_fourier_number": 0.2
+        },
+        "porous_regions": [
+            {
+                "model_part_name": "FluidModelPart.BedUpper",
+                "permeability": 0.01,
+                "forchheimer_coefficient": 0.5
+            },
+            {
+                "model_part_name": "FluidModelPart.BedLower",
+                "permeability": 0.0025,
+                "forchheimer_coefficient": 0.5
+            }
+        ],
+        "scalar_settings": {
+            "fct": true,
+            "scalars": [
+                {
+                    "variable_name": "MIXTURE_FRACTION",
+                    "diffusivity": 0.001
+                }
+            ]
+        },
+        "thermal_settings": {
+            "enabled": true
+        }
+    },
+    "processes": {
+        "gravity": [],
+        "initial_conditions_process_list": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart",
+                    "variable_name": "VELOCITY",
+                    "interval": [0.0, 0.0],
+                    "constrained": [false, false, false],
+                    "value": [1.0, 0.0, 0.0]
+                }
+            }
+        ],
+        "boundary_conditions_process_list": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.Inlet",
+                    "variable_name": "VELOCITY",
+                    "interval": [0.0, "End"],
+                    "constrained": [true, true, true],
+                    "value": [1.0, 0.0, 0.0]
+                }
+            },
+            {
+                "python_module": "assign_scalar_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignScalarVariableProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.Inlet",
+                    "variable_name": "TEMPERATURE",
+                    "interval": [0.0, "End"],
+                    "constrained": true,
+                    "value": 0.0
+                }
+            },
+            {
+                "python_module": "assign_scalar_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignScalarVariableProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.Inlet",
+                    "variable_name": "MIXTURE_FRACTION",
+                    "interval": [0.0, "End"],
+                    "constrained": true,
+                    "value": 1.0
+                }
+            },
+            {
+                "python_module": "apply_outlet_process",
+                "kratos_module": "KratosMultiphysics.FluidDynamicsApplication",
+                "process_name": "ApplyOutletProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.Outlet",
+                    "variable_name": "PRESSURE",
+                    "constrained": true,
+                    "value": 0.0,
+                    "hydrostatic_outlet": false,
+                    "h_top": 0.0
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.Bottom",
+                    "variable_name": "VELOCITY",
+                    "interval": [0.0, "End"],
+                    "constrained": [false, true, true],
+                    "value": [null, 0.0, 0.0]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.Top",
+                    "variable_name": "VELOCITY",
+                    "interval": [0.0, "End"],
+                    "constrained": [false, true, true],
+                    "value": [null, 0.0, 0.0]
+                }
+            },
+            {
+                "python_module": "assign_scalar_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignScalarVariableProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart",
+                    "variable_name": "HEAT_FLUX",
+                    "interval": [0.0, "End"],
+                    "constrained": false,
+                    "value": "1.0/3.0 if abs(x-2.5) < 1.5001 else 0.0"
+                }
+            }
+        ],
+        "auxiliar_process_list": []
+    },
+    "modelers": [
+        {
+            "name": "Modelers.KratosMultiphysics.ImportMDPAModeler",
+            "parameters": {
+                "input_filename": "packed_bed",
+                "model_part_name": "FluidModelPart"
+            }
+        },
+        {
+            "name": "Modelers.KratosMultiphysics.CreateEntitiesFromGeometriesModeler",
+            "parameters": {
+                "elements_list": [
+                    {
+                        "model_part_name": "FluidModelPart.FreeFluid",
+                        "element_name": "Element2D3N"
+                    },
+                    {
+                        "model_part_name": "FluidModelPart.BedUpper",
+                        "element_name": "Element2D3N"
+                    },
+                    {
+                        "model_part_name": "FluidModelPart.BedLower",
+                        "element_name": "Element2D3N"
+                    }
+                ],
+                "conditions_list": [
+                    {
+                        "model_part_name": "FluidModelPart.Inlet",
+                        "condition_name": "LineCondition2D2N"
+                    },
+                    {
+                        "model_part_name": "FluidModelPart.Outlet",
+                        "condition_name": "LineCondition2D2N"
+                    },
+                    {
+                        "model_part_name": "FluidModelPart.Bottom",
+                        "condition_name": "LineCondition2D2N"
+                    },
+                    {
+                        "model_part_name": "FluidModelPart.Top",
+                        "condition_name": "LineCondition2D2N"
+                    }
+                ]
+            }
+        }
+    ]
+}
