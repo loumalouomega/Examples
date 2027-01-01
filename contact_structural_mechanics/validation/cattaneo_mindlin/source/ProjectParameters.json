@@ -1,0 +1,95 @@
+{
+    "problem_data"     : {
+        "problem_name"  : "uzawa",
+        "parallel_type" : "OpenMP",
+        "echo_level"    : 0,
+        "start_time"    : 0.0,
+        "end_time"      : 3.99
+    },
+    "solver_settings"  : {
+        "solver_type"                     : "Static",
+        "model_part_name"                 : "Structure",
+        "domain_size"                     : 2,
+        "echo_level"                      : 1,
+        "analysis_type"                   : "non_linear",
+        "model_import_settings"           : {
+            "input_type"     : "mdpa",
+            "input_filename" : "cattaneo_mindlin"
+        },
+        "material_import_settings"        : {
+            "materials_filename" : "StructuralMaterials.json"
+        },
+        "time_stepping"                   : {
+            "time_step" : 0.1
+        },
+        "convergence_criterion"           : "contact_residual_criterion",
+        "residual_relative_tolerance"     : 1.0e-8,
+        "residual_absolute_tolerance"     : 1.0e-12,
+        "max_iteration"                   : 30,
+        "contact_settings"                : {
+            "mortar_type"             : "PenaltyContactFrictional",
+            "active_set_anti_cycling" : {
+                "active" : true
+            },
+            "uzawa_settings"          : {
+                "active"               : true,
+                "max_outer_iterations" : 60,
+                "acceleration"         : "nesterov"
+            }
+        }
+    },
+    "processes"        : {
+        "constraints_process_list" : [{
+            "python_module" : "assign_vector_variable_process",
+            "kratos_module" : "KratosMultiphysics",
+            "Parameters"    : {
+                "model_part_name" : "Structure.Block_Support",
+                "variable_name"   : "DISPLACEMENT",
+                "constrained"     : [true,true,true],
+                "value"           : [0.0,0.0,0.0],
+                "interval"        : [0.0,"End"]
+            }
+        },{
+            "python_module" : "assign_vector_variable_process",
+            "kratos_module" : "KratosMultiphysics",
+            "help"          : "Normal load",
+            "Parameters"    : {
+                "model_part_name" : "Structure.Cylinder_Support",
+                "variable_name"   : "DISPLACEMENT",
+                "constrained"     : [true,true,true],
+                "value"           : [0.0,"-0.035*t",0.0],
+                "interval"        : [0.0,1.0]
+            }
+        },{
+            "python_module" : "assign_vector_variable_process",
+            "kratos_module" : "KratosMultiphysics",
+            "help"          : "Tangential load, and reversal of its direction at t = 2",
+            "Parameters"    : {
+                "model_part_name" : "Structure.Cylinder_Support",
+                "variable_name"   : "DISPLACEMENT",
+                "constrained"     : [true,true,true],
+                "value"           : ["0.018*(1.0-abs(t-2.0))",-0.035,0.0],
+                "interval"        : [1.0,"End"]
+            }
+        }],
+        "contact_process_list"     : [{
+            "python_module" : "penalty_contact_process",
+            "kratos_module" : "KratosMultiphysics.ContactStructuralMechanicsApplication",
+            "process_name"  : "PenaltyContactProcess",
+            "Parameters"    : {
+                "model_part_name"       : "Structure",
+                "contact_model_part"    : {
+                    "0" : ["Contact_Part"]
+                },
+                "assume_master_slave"   : {
+                    "0" : ["Cylinder_Contact"]
+                },
+                "friction_coefficients" : {
+                    "0" : 0.5
+                },
+                "contact_type"          : "Frictional",
+                "tangent_factor"        : 0.1
+            }
+        }]
+    }
+}

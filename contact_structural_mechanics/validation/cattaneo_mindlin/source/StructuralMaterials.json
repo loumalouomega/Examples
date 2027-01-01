@@ -1,0 +1,29 @@
+{
+    "properties" : [{
+        "model_part_name" : "Structure.Block",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {"name" : "LinearElasticPlaneStrain2DLaw"},
+            "Variables"        : {
+                "DENSITY"       : 2.7e-9,
+                "YOUNG_MODULUS" : 70.0e3,
+                "POISSON_RATIO" : 0.3,
+                "THICKNESS"     : 1.0
+            },
+            "Tables"           : {}
+        }
+    },{
+        "model_part_name" : "Structure.Cylinder",
+        "properties_id"   : 2,
+        "Material"        : {
+            "constitutive_law" : {"name" : "LinearElasticPlaneStrain2DLaw"},
+            "Variables"        : {
+                "DENSITY"       : 2.7e-9,
+                "YOUNG_MODULUS" : 70.0e3,
+                "POISSON_RATIO" : 0.3,
+                "THICKNESS"     : 1.0
+            },
+            "Tables"           : {}
+        }
+    }]
+}

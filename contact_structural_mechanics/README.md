@@ -12,6 +12,7 @@ The Examples are continously updated and extended
 - [Full Hertz benchmark](validation/hertz_full/README.md)
 - [Shallow ironing](validation/shallow_ironing_3D/README.md)
 - [Press fit](validation/press_fit/README.md)
+- [Cattaneo-Mindlin, cyclic frictional contact](validation/cattaneo_mindlin/README.md)
 
 ## Use Cases
 
