@@ -1,0 +1,19 @@
+{
+    "properties": [
+        {
+            "model_part_name": "Structure.structure",
+            "properties_id": 1,
+            "Material": {
+                "constitutive_law": {
+                    "name": "HyperElasticIsotropicQuasiIncompressibleIshochoricNeoHookean3D"
+                },
+                "Variables": {
+                    "DENSITY": 1e-09,
+                    "YOUNG_MODULUS": 1.0,
+                    "POISSON_RATIO": 0.4999
+                },
+                "Tables": {}
+            }
+        }
+    ]
+}

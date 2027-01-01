@@ -1,0 +1,139 @@
+{
+    "problem_data": {
+        "problem_name": "rubber_sphere_stable_branch",
+        "parallel_type": "OpenMP",
+        "echo_level": 0,
+        "start_time": 0.0,
+        "end_time": 1.0
+    },
+    "solver_settings": {
+        "solver_type": "Static",
+        "model_part_name": "Structure",
+        "domain_size": 3,
+        "echo_level": 0,
+        "analysis_type": "non_linear",
+        "model_import_settings": {
+            "input_type": "mdpa",
+            "input_filename": "sphere"
+        },
+        "material_import_settings": {
+            "materials_filename": "StructuralMaterials.json"
+        },
+        "time_stepping": {
+            "time_step": 0.05
+        },
+        "convergence_criterion": "residual_criterion",
+        "residual_relative_tolerance": 1e-07,
+        "residual_absolute_tolerance": 1e-07,
+        "max_iteration": 20,
+        "linear_solver_settings": {
+            "solver_type": "LinearSolversApplication.sparse_lu"
+        }
+    },
+    "processes": {
+        "constraints_process_list": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.symmetry_x",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [
+                        true,
+                        false,
+                        false
+                    ],
+                    "value": [
+                        0.0,
+                        null,
+                        null
+                    ],
+                    "interval": [
+                        0.0,
+                        "End"
+                    ]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.symmetry_y",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [
+                        false,
+                        true,
+                        false
+                    ],
+                    "value": [
+                        null,
+                        0.0,
+                        null
+                    ],
+                    "interval": [
+                        0.0,
+                        "End"
+                    ]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.symmetry_z",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [
+                        false,
+                        false,
+                        true
+                    ],
+                    "value": [
+                        null,
+                        null,
+                        0.0
+                    ],
+                    "interval": [
+                        0.0,
+                        "End"
+                    ]
+                }
+            }
+        ],
+        "loads_process_list": [
+            {
+                "python_module": "assign_scalar_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.inner_face",
+                    "variable_name": "NEGATIVE_FACE_PRESSURE",
+                    "constrained": false,
+                    "value": "0.073*t",
+                    "interval": [
+                        0.0,
+                        "End"
+                    ]
+                }
+            }
+        ]
+    },
+    "output_processes": {
+        "vtk_output": [
+            {
+                "python_module": "vtk_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure",
+                    "output_control_type": "step",
+                    "output_interval": 5,
+                    "file_format": "binary",
+                    "output_sub_model_parts": false,
+                    "output_path": "vtk_output_stable_branch",
+                    "nodal_solution_step_data_variables": [
+                        "DISPLACEMENT",
+                        "REACTION"
+                    ]
+                }
+            }
+        ]
+    }
+}
