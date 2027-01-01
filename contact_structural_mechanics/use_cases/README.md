@@ -10,3 +10,4 @@ This folder contains the use cases:
 - [Arc block](arc_block/README.md)
 - [Gears](gears/README.md)
 - [Self-contact](self_contact/README.md)
+- [Rubber seal with changes of temperature](thermal_rubber_seal/README.md)

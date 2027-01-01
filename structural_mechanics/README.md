@@ -14,10 +14,15 @@ The Examples are continously updated and extended
 - [Beam Roll Up](validation/beam_roll_up/README.md)
 - [Truss Two-Bar-Truss Snapthrough](validation/truss_snap_through/README.md)
 - [Two-Dimensional Circular Truss-Arch Snapthrough](validation/two_dimensional_circular_truss_arch_snapthrough/README.md)
+- [Inflation of a hyperelastic balloon](validation/hyperelastic_balloon/README.md)
+- [Inflation of an artery with two layers](validation/hyperelastic_artery/README.md)
+- [Thick hyperelastic cylinder with a temperature gradient](validation/thermal_hyperelastic_cylinder/README.md)
+- [Bending of a strip with two layers by heating](validation/thermal_hyperelastic_bilayer/README.md)
 
 ## Use Cases
 - [Disk subjected to centrifugal force - periodic boundary conditions](use_cases/periodic_bc_example/README.md)
 - [Tensile test examples](use_cases/tensile_test_example/README.md)
 - [Anoeta stadium truss eigenvalue analysis](use_cases/anoeta_stadium_truss_eigenvalue_analysis/README.md)
+- [Thermo-mechanical coupling](use_cases/thermo_mechanical_coupling/README.md)
 
 

@@ -23,6 +23,7 @@ The Examples are continously updated and extended
 - [Arc block](use_cases/arc_block/README.md)
 - [Gears](use_cases/gears/README.md)
 - [Self-contact](use_cases/self_contact/README.md)
+- [Rubber seal with changes of temperature](use_cases/thermal_rubber_seal/README.md)
 
 
 

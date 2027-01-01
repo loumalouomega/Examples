@@ -43,6 +43,7 @@ Unit tests should *not* be uploaded to this repository. Please put them in the `
 
 **Use cases**
 - [Disk subjected to centrifugal force - periodic boundary conditions](structural_mechanics/use_cases/periodic_bc_example/README.md)
+- [Thermo-mechanical coupling](structural_mechanics/use_cases/thermo_mechanical_coupling/README.md)
 
 **Validation**
 - [Beam Eigenvalue Analysis](structural_mechanics/validation/beam_eigenvalue_analysis/README.md)
@@ -55,6 +56,10 @@ Unit tests should *not* be uploaded to this repository. Please put them in the `
 - [Membrane Hemisphere Verification and Eigenvalue Computation](structural_mechanics/validation/membrane_hemisphere/README.md)
 - [Membrane Catenoid Form-Finding](structural_mechanics/validation/catenoid_formfinding/README.md)
 - [Membrane Four Point Sail Form-Finding](structural_mechanics/validation/four_point_sail_formfinding/README.md)
+- [Inflation of a hyperelastic balloon](structural_mechanics/validation/hyperelastic_balloon/README.md)
+- [Inflation of an artery with two layers](structural_mechanics/validation/hyperelastic_artery/README.md)
+- [Thick hyperelastic cylinder with a temperature gradient](structural_mechanics/validation/thermal_hyperelastic_cylinder/README.md)
+- [Bending of a strip with two layers by heating](structural_mechanics/validation/thermal_hyperelastic_bilayer/README.md)
 
 ## Contact Structural Mechanics
 
@@ -67,6 +72,7 @@ Unit tests should *not* be uploaded to this repository. Please put them in the `
 - [Arc block](contact_structural_mechanics/use_cases/arc_block/README.md)
 - [Gears](contact_structural_mechanics/use_cases/gears/README.md)
 - [Self-contact](contact_structural_mechanics/use_cases/self_contact/README.md)
+- [Rubber seal with changes of temperature](contact_structural_mechanics/use_cases/thermal_rubber_seal/README.md)
 
 **Validation**
 - [Double arch contact benchmark](contact_structural_mechanics/validation/double_arch/README.md)
