@@ -75,7 +75,7 @@
                     "type_search"                 : "in_radius",
                     "active_check_factor"         : 1.0e0
                 },
-                "advance_ALM_parameters" : {
+                "advanced_ALM_parameters" : {
                     "stiffness_factor"            : 10.0
                 }
             }

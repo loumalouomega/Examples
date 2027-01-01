@@ -97,7 +97,7 @@
                         "search_factor"               : 2.0,
                         "active_check_factor"         : 3.0e-2
                     },
-                    "advance_ALM_parameters" : {
+                    "advanced_ALM_parameters" : {
                         "stiffness_factor"            : 1.0e1
                     }
                 }
