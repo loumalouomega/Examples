@@ -1,0 +1,23 @@
+{
+    "properties": [
+        {
+            "model_part_name": "Structure.structure",
+            "properties_id": 1,
+            "Material": {
+                "constitutive_law": {
+                    "name": "SmallStrainJ2Plasticity3DLaw"
+                },
+                "Variables": {
+                    "DENSITY": 2.7e-09,
+                    "YOUNG_MODULUS": 70000.0,
+                    "POISSON_RATIO": 0.3,
+                    "YIELD_STRESS": 200.0,
+                    "ISOTROPIC_HARDENING_MODULUS": 7000.0,
+                    "EXPONENTIAL_SATURATION_YIELD_STRESS": 200.0,
+                    "HARDENING_EXPONENT": 0.0
+                },
+                "Tables": {}
+            }
+        }
+    ]
+}

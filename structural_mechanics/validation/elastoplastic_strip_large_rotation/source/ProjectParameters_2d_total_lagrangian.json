@@ -1,0 +1,123 @@
+{
+    "problem_data": {
+        "problem_name": "strip_2d_total_lagrangian",
+        "parallel_type": "OpenMP",
+        "echo_level": 0,
+        "start_time": 0.0,
+        "end_time": 3.98
+    },
+    "solver_settings": {
+        "solver_type": "Static",
+        "model_part_name": "Structure",
+        "domain_size": 2,
+        "echo_level": 0,
+        "analysis_type": "non_linear",
+        "model_import_settings": {
+            "input_type": "mdpa",
+            "input_filename": "strip_2d_total_lagrangian"
+        },
+        "material_import_settings": {
+            "materials_filename": "StructuralMaterials_isotropic_2d.json"
+        },
+        "time_stepping": {
+            "time_step": 0.05
+        },
+        "convergence_criterion": "residual_criterion",
+        "residual_relative_tolerance": 1e-08,
+        "residual_absolute_tolerance": 1e-08,
+        "max_iteration": 25,
+        "linear_solver_settings": {
+            "solver_type": "LinearSolversApplication.sparse_lu"
+        }
+    },
+    "processes": {
+        "constraints_process_list": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.clamped",
+                    "variable_name": "DISPLACEMENT",
+                    "constrained": [
+                        true,
+                        true,
+                        true
+                    ],
+                    "value": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "interval": [
+                        0.0,
+                        "End"
+                    ]
+                }
+            }
+        ],
+        "loads_process_list": [
+            {
+                "python_module": "assign_scalar_variable_to_conditions_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.pressure",
+                    "variable_name": "PRESSURE",
+                    "value": "0.5*t",
+                    "interval": [
+                        0.0,
+                        1.0
+                    ]
+                }
+            },
+            {
+                "python_module": "assign_scalar_variable_to_conditions_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.pressure",
+                    "variable_name": "PRESSURE",
+                    "value": "0.5*(2.0-t)",
+                    "interval": [
+                        1.0,
+                        3.0
+                    ]
+                }
+            },
+            {
+                "python_module": "assign_scalar_variable_to_conditions_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure.pressure",
+                    "variable_name": "PRESSURE",
+                    "value": "0.5*(t-4.0)",
+                    "interval": [
+                        3.0,
+                        "End"
+                    ]
+                }
+            }
+        ]
+    },
+    "output_processes": {
+        "vtk_output": [
+            {
+                "python_module": "vtk_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "Parameters": {
+                    "model_part_name": "Structure",
+                    "output_control_type": "step",
+                    "output_interval": 10,
+                    "file_format": "binary",
+                    "output_sub_model_parts": false,
+                    "output_path": "vtk_output_2d_total_lagrangian",
+                    "nodal_solution_step_data_variables": [
+                        "DISPLACEMENT",
+                        "REACTION"
+                    ],
+                    "gauss_point_variables_extrapolated_to_nodes": [
+                        "VON_MISES_STRESS"
+                    ]
+                }
+            }
+        ]
+    }
+}
