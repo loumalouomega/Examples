@@ -39,7 +39,6 @@
             "help"          : "This process fixes the selected components of a given vector variable",
             "process_name"  : "AssignVectorVariableProcess",
             "Parameters"    : {
-                "mesh_id"         : 0,
                 "model_part_name" : "Structure.DISPLACEMENT_Displacement_Auto1",
                 "variable_name"   : "DISPLACEMENT",
                 "constrained"     : [true,true,true],
@@ -52,7 +51,6 @@
             "help"          : "This process fixes the selected components of a given vector variable",
             "process_name"  : "AssignVectorVariableProcess",
             "Parameters"    : {
-                "mesh_id"         : 0,
                 "model_part_name" : "Structure.SurfaceLoad3D_Load_on_surfaces_Auto1",
                 "variable_name"   : "DISPLACEMENT",
                 "constrained"     : [true,true,false],
@@ -75,7 +73,7 @@
                     "type_search"                 : "in_radius",
                     "active_check_factor"         : 1.0e0
                 },
-                "advance_ALM_parameters" : {
+                "advanced_ALM_parameters" : {
                     "stiffness_factor"            : 10.0
                 }
             }
@@ -87,7 +85,6 @@
             "check"         : "DirectorVectorNonZero direction",
             "process_name"  : "AssignVectorByDirectionToConditionProcess",
             "Parameters"    : {
-                "mesh_id"         : 0,
                 "model_part_name" : "Structure.SurfaceLoad3D_Load_on_surfaces_Auto1",
                 "variable_name"   : "SURFACE_LOAD",
                 "modulus"         : 5.0e5,
