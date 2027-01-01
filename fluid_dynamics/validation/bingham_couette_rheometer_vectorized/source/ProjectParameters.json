@@ -1,0 +1,161 @@
+{
+    "analysis_stage": "KratosMultiphysics.FluidDynamicsApplication.vectorized_cfd_stage",
+    "problem_data": {
+        "problem_name": "bingham_couette",
+        "parallel_type": "open_mp",
+        "precision": "float64",
+        "echo_level": 0,
+        "start_time": 0.0,
+        "end_time": 0.25
+    },
+    "output_processes": {
+        "gid_output": [
+            {
+                "python_module": "gid_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "GiDOutputProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart",
+                    "output_name": "gid_output/bingham_couette",
+                    "postprocess_parameters": {
+                        "result_file_configuration": {
+                            "gidpost_flags": {
+                                "GiDPostMode": "GiD_PostBinary",
+                                "WriteDeformedMeshFlag": "WriteDeformed",
+                                "WriteConditionsFlag": "WriteConditions",
+                                "MultiFileFlag": "SingleFile"
+                            },
+                            "file_label": "time",
+                            "output_control_type": "step",
+                            "output_interval": 5,
+                            "body_output": true,
+                            "node_output": false,
+                            "skin_output": false,
+                            "plane_output": [],
+                            "nodal_results": ["VELOCITY", "PRESSURE"],
+                            "gauss_point_results": []
+                        },
+                        "point_data_configuration": []
+                    }
+                }
+            }
+        ]
+    },
+    "solver_settings": {
+        "model_part_name": "FluidModelPart",
+        "domain_size": 2,
+        "material_import_settings": {
+            "materials_filename": "Materials.json"
+        },
+        "weak_compressibility": false,
+        "time_scheme": "SSPRK3",
+        "linear_solver_settings": {
+            "max_iteration": 1000,
+            "tolerance": 1e-06,
+            "warm_start": true
+        },
+        "time_stepping": {
+            "time_step": 0.005,
+            "max_cfl_number": 0.5,
+            "max_fourier_number": 0.2
+        },
+        "viscosity_settings": {
+            "rheology": {
+                "law": "bingham",
+                "yield_stress": 4.555,
+                "regularization_time": 1000.0,
+                "maximum_viscosity": 40.0
+            }
+        }
+    },
+    "processes": {
+        "gravity": [],
+        "initial_conditions_process_list": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart",
+                    "variable_name": "VELOCITY",
+                    "interval": [0.0, 0.0],
+                    "constrained": [false, false, false],
+                    "value": [
+                        "-y*(2.0/sqrt(x**2+y**2)-1.0)",
+                        "x*(2.0/sqrt(x**2+y**2)-1.0)",
+                        0.0
+                    ]
+                }
+            }
+        ],
+        "boundary_conditions_process_list": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.Inner",
+                    "variable_name": "VELOCITY",
+                    "interval": [0.0, "End"],
+                    "constrained": [true, true, true],
+                    "value": ["-y", "x", 0.0]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.Outer",
+                    "variable_name": "VELOCITY",
+                    "interval": [0.0, "End"],
+                    "constrained": [true, true, true],
+                    "value": [0.0, 0.0, 0.0]
+                }
+            },
+            {
+                "python_module": "assign_scalar_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignScalarVariableProcess",
+                "Parameters": {
+                    "model_part_name": "FluidModelPart.PressurePoint",
+                    "variable_name": "PRESSURE",
+                    "interval": [0.0, "End"],
+                    "constrained": true,
+                    "value": 0.0
+                }
+            }
+        ],
+        "auxiliar_process_list": []
+    },
+    "modelers": [
+        {
+            "name": "Modelers.KratosMultiphysics.ImportMDPAModeler",
+            "parameters": {
+                "input_filename": "annulus",
+                "model_part_name": "FluidModelPart"
+            }
+        },
+        {
+            "name": "Modelers.KratosMultiphysics.CreateEntitiesFromGeometriesModeler",
+            "parameters": {
+                "elements_list": [
+                    {
+                        "model_part_name": "FluidModelPart.Fluid",
+                        "element_name": "Element2D3N"
+                    }
+                ],
+                "conditions_list": [
+                    {
+                        "model_part_name": "FluidModelPart.Inner",
+                        "condition_name": "LineCondition2D2N"
+                    },
+                    {
+                        "model_part_name": "FluidModelPart.Outer",
+                        "condition_name": "LineCondition2D2N"
+                    }
+                ]
+            }
+        }
+    ]
+}
