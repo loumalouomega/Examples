@@ -1,0 +1,19 @@
+{
+    "properties" : [{
+        "model_part_name" : "Structure.Balloon",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name"      : "HyperElasticFactory",
+                "potential" : "Ogden",
+                "law_type"  : "Axisymmetric2D"
+            },
+            "Variables"        : {
+                "OGDEN_MU"     : [0.4095, 0.003, 0.01],
+                "OGDEN_ALPHA"  : [1.3, 5.0, -2.0],
+                "BULK_MODULUS" : 10000.0
+            },
+            "Tables"           : {}
+        }
+    }]
+}

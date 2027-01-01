@@ -1,0 +1,37 @@
+{
+    "properties" : [{
+        "model_part_name" : "Structure.Media",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "GenericHyperElasticHGO3DLaw"
+            },
+            "Variables"        : {
+                "C10"               : 1.5,
+                "HGO_K1"            : 2.3632,
+                "HGO_K2"            : 0.8393,
+                "FIBER_DIRECTION_1" : [0.0, 0.48480962, 0.87461971],
+                "FIBER_DIRECTION_2" : [0.0, 0.48480962, -0.87461971],
+                "BULK_MODULUS"      : 10000.0
+            },
+            "Tables"           : {}
+        }
+    },{
+        "model_part_name" : "Structure.Adventitia",
+        "properties_id"   : 2,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "GenericHyperElasticHGO3DLaw"
+            },
+            "Variables"        : {
+                "C10"               : 0.15,
+                "HGO_K1"            : 0.562,
+                "HGO_K2"            : 0.7112,
+                "FIBER_DIRECTION_1" : [0.0, 0.88294759, 0.46947156],
+                "FIBER_DIRECTION_2" : [0.0, 0.88294759, -0.46947156],
+                "BULK_MODULUS"      : 10000.0
+            },
+            "Tables"           : {}
+        }
+    }]
+}
