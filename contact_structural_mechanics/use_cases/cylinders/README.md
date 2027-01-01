@@ -42,6 +42,9 @@ The problem consists in three different meshes with three different movements.
 ![](data/horizontal_movement_2.gif)
 
 #### Frictional (μ=1)
+
+The frictional input file ends at time 1.8, just before the cylinders slip past each other. The release shown at the end of the animation is not included.
+
 ![](data/horizontal_movement_2_frictional.gif)
 
 ## References
