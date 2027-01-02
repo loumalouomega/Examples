@@ -1,8 +1,24 @@
 # SandboxApplication Examples
 
-Complex multiphysics, nonlinear, high-order, and transient examples powered by **Kratos Multiphysics `SandboxApplication`** (runtime UFL/FFCx/Basix JIT element and condition generation — no C++ recompilation required).
+Complex multiphysics, nonlinear, high-order, and transient examples powered by **Kratos Multiphysics `SandboxApplication`** (runtime variational-form JIT element and condition generation — no C++ recompilation required).
 
-## Validation Benchmarks
+## Pure-BSD Native DSL Demos (Zero FEniCSx Required)
+
+These examples run on the **100% BSD-3-Clause** `SandboxApplication.dsl` + `native_backend` pipeline — only standard `numpy` and `sympy` are needed:
+
+| Example | Geometry | Key Features |
+| :--- | :--- | :--- |
+| [ConstitutiveLaw Bridge, VTK Post-Processing & C++/GPU Export](pure_bsd_dsl/constitutive_law_and_cpp_gpu_export/README.md) | `Quadrilateral2D4` | `dsl.constitutive_law` (`LinearElasticPlaneStrain2DLaw`), Gauss-point `VON_MISES_STRESS`, `export_cpp(mode="kernel"\|"sympy_gauss")`, Kokkos GPU `export_gpu_cpp` |
+| [Stabilized ASGS Navier–Stokes + Batched Assembly & Schur Field-Split](pure_bsd_dsl/stabilized_navier_stokes_field_split_schur/README.md) | `Triangle2D3` (P1–P1 mixed) | `stabilization.navier_stokes_asgs`, `SandboxBlockBuilderAndSolver`, `get_field_split_indices`, Schur GMRES & Trilinos `block_schur` JSON |
+| [Elastodynamics (Bossak / `Kratos::Future`) & Discrete Adjoint Sensitivities](pure_bsd_dsl/elastodynamics_and_adjoint_sensitivity/README.md) | `Quadrilateral2D4` | Separate `mass_form`/`damping_form`, `ResidualBasedBossakDisplacementScheme`, `SandboxAdjointSensitivity` (`dC/dE` to `6.15e-16` & nodal `SHAPE_SENSITIVITY`) |
+| [Cut-FEM (Nitsche) & Non-Matching Mortar Coupling](pure_bsd_dsl/cutfem_and_non_matching_mortar/README.md) | `Triangle2D3` & `Quadrilateral2D4` | `allow_custom_quadrature=True`, level-set Cut-FEM clipping (`1.78e-15`), `3×3` vs `5×5` non-matching Q4 Mortar (`2.00e-15`) |
+
+```sh
+# Pure-BSD demos (zero FEniCSx required):
+python3 sandbox/pure_bsd_dsl/<example_folder>/source/MainKratos.py
+```
+
+## UFL / FFCx Validation Benchmarks (Optional FEniCSx Fallback Backend)
 
 | Example | Geometry | Key Features |
 | :--- | :--- | :--- |
@@ -10,7 +26,7 @@ Complex multiphysics, nonlinear, high-order, and transient examples powered by *
 | [2D Navier-Stokes Lid-Driven Cavity (Re = 100, 400)](validation/navier_stokes_lid_driven_cavity_re400/README.md) | `Triangle2D3` (P1–P1 mixed) | Equal-order mixed `(VELOCITY, PRESSURE)`, SUPG + PSPG stabilization, Re continuation vs Ghia et al. (1982) |
 | [Quadratic P2–P2 Kovasznay Flow (Re = 40)](validation/kovasznay_flow_p2_p2/README.md) | `Triangle2D6` (P2–P2 mixed) | Quadratic mixed Navier–Stokes with viscous Laplacian in strong residual, $O(h^3)$ convergence vs Kovasznay (1948) |
 
-## Use Cases
+## UFL / FFCx Multiphysics Use Cases
 
 | Example | Geometry | Key Features |
 | :--- | :--- | :--- |
@@ -20,7 +36,7 @@ Complex multiphysics, nonlinear, high-order, and transient examples powered by *
 | [Monolithic Biot Poroelasticity (Terzaghi Consolidation)](use_cases/biot_poroelasticity_consolidation/README.md) | `Triangle2D3` + `Line2D2` (mixed) | Fully coupled monolithic `(DISPLACEMENT, PRESSURE)` solid-fluid consolidation, `ds(1)` load, vs exact Terzaghi analytical series |
 | [3D Quadratic Elastodynamics P-Wave Propagation](use_cases/elastodynamics_wave_3d_tet10/README.md) | `Tetrahedra3D10` + `Triangle3D6` | Quadratic 3D tets, 2nd-order implicit elastodynamics (buffer size 3), time-varying `ds(1)` Gaussian pulse via `ProcessInfo[TIME]` |
 
-## Running Any Example
+## Running UFL / FFCx Examples
 
 ```sh
 pip install fenics-ufl==2026.3.0 fenics-ffcx==0.12.0 fenics-basix==0.12.0 matplotlib
