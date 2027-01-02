@@ -2,7 +2,7 @@
 
 Complex multiphysics, nonlinear, high-order, non-standard FE, and transient examples powered by **Kratos Multiphysics `SandboxApplication`** (runtime variational-form JIT element and condition generation — no C++ recompilation required).
 
-## Pure-BSD Native DSL Demos (13 Demos — Zero FEniCSx Required)
+## Pure-BSD Native DSL Demos (17 Demos — Zero FEniCSx Required)
 
 These examples run on the **100% BSD-3-Clause** `SandboxApplication.dsl` + `native_backend` pipeline — only standard `numpy`, `sympy`, and `matplotlib` are needed:
 
@@ -21,6 +21,10 @@ These examples run on the **100% BSD-3-Clause** `SandboxApplication.dsl` + `nati
 | [Higher-Order P3/P4 Lagrange, 3D Serendipity H20 & Exact IGA NURBS](pure_bsd_dsl/higher_order_p3_p4_serendipity_and_iga_nurbs/README.md) | `Triangle2D10/15`, `Hexahedra3D20`, NURBS | Exponential $p$-convergence (`P1`–`P4`), 3D `H20` serendipity (`2.22e-16`), exact rational NURBS quarter-annulus (`4.44e-16` arc err, $O(h^{3.09})$) |
 | [3D Cut-FEM (Marching Tetrahedra) & 3D Non-Matching Surface Mortar](pure_bsd_dsl/cutfem_3d_and_non_matching_mortar_3d/README.md) | `Tetrahedra3D4`, `Hexahedra3D8` | 3D tilted-plane Cut-FEM Nitsche (`1.33e-15` Tet4 / `5.77e-13` Hex8) + 3D `2×2×2` vs `3×3×3` planar Mortar (`2.67e-15` Hex8 / `8.88e-15` Tet4) |
 | [Live GPU / Kokkos / SYCL / OpenMP-Target Runtime CSR Assembly](pure_bsd_dsl/live_gpu_runtime_csr_assembly/README.md) | `Quadrilateral2D4`, `Tetrahedra3D4` | `form.compile_gpu_runtime` fused batch eval + atomic CSR scatter across `kokkos`/`sycl`/`openmp_target` (`1.18e-16` 2D elasticity & `5.55e-17` 3D nonlinear vs CPU) |
+| [1D P3/P4 Curves, 2D/3D Serendipity Q8 Manifold & 3D Curved NURBS Shell](pure_bsd_dsl/serendipity_q8_manifold_1d_p4_and_curved_nurbs_shell/README.md) | `Line2D4/5`, `Quad2D8/3D8`, 3D NURBS | Tilted 1D P3/P4 curves, Q8 cantilever + `VON_MISES_STRESS`, 3D curved cylinder `Q3D8` (`1.11e-15`), 3D curved NURBS saddle shell (`4.44e-15`) |
+| [3D Immersed Sphere Cut-FEM & 3D Bi-Material Mortar Elasticity](pure_bsd_dsl/cutfem_3d_immersed_sphere_and_bimaterial_mortar_3d/README.md) | `Tetrahedra3D4`, `Hexahedra3D8` | Curved 3D sphere Cut-FEM $O(h^2)$ convergence + 3D bi-material non-matching Mortar elasticity ($E_R/E_L = 4$, `4.16e-16` exact traction/slope jump) |
+| [HPC Read-Only AOT Workflow & 3D Neo-Hookean Live GPU Runtime CSR](pure_bsd_dsl/hpc_aot_workflow_and_3d_hyperelastic_gpu_csr/README.md) | `Quadrilateral2D4`, `Hexahedra3D8` | Login-node `export_aot_manifest` → `0500` read-only compiler-free `KRATOS_SANDBOX_AOT_ONLY=1` (`4.44e-16`) + 3D Neo-Hookean beam via live Kokkos CSR (`2.78e-16` vs CPU) |
+| [$H(\mathrm{curl})$ `N1curl` Maxwell & Taylor–Hood `P2–P1` Schur-GMRES Stokes](pure_bsd_dsl/hcurl_n1curl_maxwell_and_taylor_hood_schur_stokes/README.md) | `Triangle2D6` | Edge-element `N1curl` curl–curl (`1.41e-13`, automatic `SetDofTransform`) + inf-sup stable `P2–P1` cavity (`C.nnz = 0`, Schur GMRES `2.91e-10` vs LU) |
 
 ```sh
 # Pure-BSD demos (zero FEniCSx required):
