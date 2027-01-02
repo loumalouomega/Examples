@@ -14,10 +14,13 @@ The Examples are continously updated and extended
 - [Beam Roll Up](validation/beam_roll_up/README.md)
 - [Truss Two-Bar-Truss Snapthrough](validation/truss_snap_through/README.md)
 - [Two-Dimensional Circular Truss-Arch Snapthrough](validation/two_dimensional_circular_truss_arch_snapthrough/README.md)
+- [Eigenfrequencies with a superelement (Guyan and Craig-Bampton)](validation/superelement_eigenfrequencies/README.md)
 
 ## Use Cases
 - [Disk subjected to centrifugal force - periodic boundary conditions](use_cases/periodic_bc_example/README.md)
 - [Tensile test examples](use_cases/tensile_test_example/README.md)
 - [Anoeta stadium truss eigenvalue analysis](use_cases/anoeta_stadium_truss_eigenvalue_analysis/README.md)
+- [Nonlinear analysis with a superelement](use_cases/superelement_nonlinear_analysis/README.md)
+- [Transient analysis with a superelement imported from Nastran DMIG](use_cases/superelement_dmig_import/README.md)
 
 

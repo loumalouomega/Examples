@@ -1,0 +1,31 @@
+{
+    "properties" : [{
+        "model_part_name" : "Structure.StructureBody",
+        "properties_id"   : 1,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "LinearElastic3DLaw"
+            },
+            "Variables"        : {
+                "YOUNG_MODULUS" : 210000000000.0,
+                "POISSON_RATIO" : 0.3,
+                "DENSITY"       : 7850.0
+            },
+            "Tables"           : {}
+        }
+    },{
+        "model_part_name" : "Deck.SubstructureBody",
+        "properties_id"   : 2,
+        "Material"        : {
+            "constitutive_law" : {
+                "name" : "LinearElastic3DLaw"
+            },
+            "Variables"        : {
+                "YOUNG_MODULUS" : 210000000000.0,
+                "POISSON_RATIO" : 0.3,
+                "DENSITY"       : 7850.0
+            },
+            "Tables"           : {}
+        }
+    }]
+}

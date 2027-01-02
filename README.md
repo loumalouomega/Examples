@@ -43,6 +43,8 @@ Unit tests should *not* be uploaded to this repository. Please put them in the `
 
 **Use cases**
 - [Disk subjected to centrifugal force - periodic boundary conditions](structural_mechanics/use_cases/periodic_bc_example/README.md)
+- [Nonlinear analysis with a superelement](structural_mechanics/use_cases/superelement_nonlinear_analysis/README.md)
+- [Transient analysis with a superelement imported from Nastran DMIG](structural_mechanics/use_cases/superelement_dmig_import/README.md)
 
 **Validation**
 - [Beam Eigenvalue Analysis](structural_mechanics/validation/beam_eigenvalue_analysis/README.md)
@@ -55,6 +57,7 @@ Unit tests should *not* be uploaded to this repository. Please put them in the `
 - [Membrane Hemisphere Verification and Eigenvalue Computation](structural_mechanics/validation/membrane_hemisphere/README.md)
 - [Membrane Catenoid Form-Finding](structural_mechanics/validation/catenoid_formfinding/README.md)
 - [Membrane Four Point Sail Form-Finding](structural_mechanics/validation/four_point_sail_formfinding/README.md)
+- [Eigenfrequencies with a superelement (Guyan and Craig-Bampton)](structural_mechanics/validation/superelement_eigenfrequencies/README.md)
 
 ## Contact Structural Mechanics
 

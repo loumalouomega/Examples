@@ -1,0 +1,62 @@
+{
+    "problem_data"    : {
+        "problem_name"  : "superelement_eigenfrequencies",
+        "parallel_type" : "OpenMP",
+        "echo_level"    : 0,
+        "start_time"    : 0.0,
+        "end_time"      : 0.5
+    },
+    "solver_settings" : {
+        "model_part_name"             : "Structure",
+        "domain_size"                 : 3,
+        "echo_level"                  : 0,
+        "rotation_dofs"               : false,
+        "model_import_settings"       : {
+            "input_type"     : "mdpa",
+            "input_filename" : "structure"
+        },
+        "material_import_settings"    : {
+            "materials_filename" : "StructuralMaterials.json"
+        },
+        "solver_type"                 : "eigen_value",
+        "scheme_type"                 : "dynamic",
+        "time_stepping"               : {
+            "time_step" : 1.0
+        },
+        "eigensolver_settings"        : {
+            "solver_type"           : "spectra_sym_g_eigs_shift",
+            "number_of_eigenvalues" : 5,
+            "max_iteration"         : 1000,
+            "echo_level"            : 0
+        },
+        "builder_and_solver_settings" : {
+            "type"                  : "superelement_block",
+            "superelement_settings" : {
+                "superelements" : [{
+                    "name"                          : "TipHalf",
+                    "substructure_model_part_name"  : "TipHalf",
+                    "model_import_settings"         : {
+                        "input_type"     : "mdpa",
+                        "input_filename" : "substructure"
+                    },
+                    "interface_sub_model_part_name" : "Interface",
+                    "type"                          : "craig_bampton",
+                    "craig_bampton"                 : {
+                        "number_of_modes" : 10
+                    }
+                }]
+            }
+        }
+    },
+    "processes"       : {
+        "constraints_process_list" : [{
+            "python_module" : "assign_vector_variable_process",
+            "kratos_module" : "KratosMultiphysics",
+            "Parameters"    : {
+                "model_part_name" : "Structure.Support",
+                "variable_name"   : "DISPLACEMENT",
+                "value"           : [0.0, 0.0, 0.0]
+            }
+        }]
+    }
+}

@@ -1,0 +1,56 @@
+{
+    "problem_data"    : {
+        "problem_name"  : "superelement_dmig_import",
+        "parallel_type" : "OpenMP",
+        "echo_level"    : 0,
+        "start_time"    : 0.0,
+        "end_time"      : 0.09975
+    },
+    "solver_settings" : {
+        "model_part_name"          : "Structure",
+        "domain_size"              : 3,
+        "echo_level"               : 0,
+        "rotation_dofs"            : false,
+        "model_import_settings"    : {
+            "input_type"     : "mdpa",
+            "input_filename" : "full_model"
+        },
+        "material_import_settings" : {
+            "materials_filename" : "StructuralMaterials_full_model.json"
+        },
+        "solver_type"              : "Dynamic",
+        "time_integration_method"  : "implicit",
+        "scheme_type"              : "bossak",
+        "damp_factor_m"            : -0.05,
+        "analysis_type"            : "linear",
+        "move_mesh_flag"           : false,
+        "time_stepping"            : {
+            "time_step" : 0.0005
+        },
+        "linear_solver_settings"   : {
+            "solver_type" : "LinearSolversApplication.sparse_lu"
+        }
+    },
+    "processes"       : {
+        "constraints_process_list" : [{
+            "python_module" : "assign_vector_variable_process",
+            "kratos_module" : "KratosMultiphysics",
+            "Parameters"    : {
+                "model_part_name" : "Structure.Support",
+                "variable_name"   : "DISPLACEMENT",
+                "value"           : [0.0, 0.0, 0.0]
+            }
+        }],
+        "loads_process_list"       : [{
+            "python_module" : "assign_vector_by_direction_process",
+            "kratos_module" : "KratosMultiphysics",
+            "Parameters"    : {
+                "model_part_name" : "Structure.DeckLoad",
+                "variable_name"   : "POINT_LOAD",
+                "modulus"         : 10000.0,
+                "direction"       : [1.0, 0.0, -1.0],
+                "constrained"     : false
+            }
+        }]
+    }
+}
