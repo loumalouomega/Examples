@@ -43,6 +43,7 @@ Unit tests should *not* be uploaded to this repository. Please put them in the `
 
 **Use cases**
 - [Disk subjected to centrifugal force - periodic boundary conditions](structural_mechanics/use_cases/periodic_bc_example/README.md)
+- [Slew manoeuvre of a satellite with flexible solar panels](structural_mechanics/use_cases/rigid_body_satellite_slew/README.md)
 
 **Validation**
 - [Beam Eigenvalue Analysis](structural_mechanics/validation/beam_eigenvalue_analysis/README.md)
@@ -55,6 +56,8 @@ Unit tests should *not* be uploaded to this repository. Please put them in the `
 - [Membrane Hemisphere Verification and Eigenvalue Computation](structural_mechanics/validation/membrane_hemisphere/README.md)
 - [Membrane Catenoid Form-Finding](structural_mechanics/validation/catenoid_formfinding/README.md)
 - [Membrane Four Point Sail Form-Finding](structural_mechanics/validation/four_point_sail_formfinding/README.md)
+- [Roll-up of a strip with a rigid end](structural_mechanics/validation/rigid_body_strip_roll_up/README.md)
+- [Free rotation of a T-handle](structural_mechanics/validation/rigid_body_t_handle/README.md)
 
 ## Contact Structural Mechanics
 

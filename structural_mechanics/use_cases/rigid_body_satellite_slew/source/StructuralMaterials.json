@@ -1,0 +1,35 @@
+{
+    "properties": [
+        {
+            "model_part_name": "Structure.RigidBody",
+            "properties_id": 1,
+            "Material": {
+                "constitutive_law": {
+                    "name": "LinearElastic3DLaw"
+                },
+                "Variables": {
+                    "DENSITY": 400.0,
+                    "YOUNG_MODULUS": 70000000000.0,
+                    "POISSON_RATIO": 0.3
+                },
+                "Tables": {}
+            }
+        },
+        {
+            "model_part_name": "Structure.SolarPanels",
+            "properties_id": 2,
+            "Material": {
+                "constitutive_law": {
+                    "name": "LinearElasticPlaneStress2DLaw"
+                },
+                "Variables": {
+                    "DENSITY": 2700.0,
+                    "YOUNG_MODULUS": 70000000000.0,
+                    "POISSON_RATIO": 0.3,
+                    "THICKNESS": 0.005
+                },
+                "Tables": {}
+            }
+        }
+    ]
+}

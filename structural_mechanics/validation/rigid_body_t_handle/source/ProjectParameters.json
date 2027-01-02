@@ -1,0 +1,115 @@
+{
+    "problem_data": {
+        "problem_name": "rigid_body_t_handle",
+        "parallel_type": "OpenMP",
+        "echo_level": 0,
+        "start_time": 0.0,
+        "end_time": 4.9999
+    },
+    "solver_settings": {
+        "solver_type": "dynamic",
+        "model_part_name": "Structure",
+        "domain_size": 3,
+        "echo_level": 0,
+        "analysis_type": "non_linear",
+        "model_import_settings": {
+            "input_type": "mdpa",
+            "input_filename": "rigid_body_t_handle"
+        },
+        "material_import_settings": {
+            "materials_filename": "StructuralMaterials.json"
+        },
+        "rotation_dofs": true,
+        "convergence_criterion": "displacement_criterion",
+        "displacement_relative_tolerance": 1e-08,
+        "displacement_absolute_tolerance": 1e-10,
+        "max_iteration": 20,
+        "time_integration_method": "implicit",
+        "scheme_type": "newmark",
+        "update_angular_derivatives": true,
+        "time_stepping": {
+            "time_step": 0.001
+        }
+    },
+    "processes": {
+        "constraints_process_list": [
+            {
+                "python_module": "assign_rigid_body_process",
+                "kratos_module": "KratosMultiphysics.StructuralMechanicsApplication",
+                "process_name": "AssignRigidBodyProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.RigidBody",
+                    "reference_node_model_part_name": "Structure.ReferenceNode",
+                    "reference_point": "center_of_mass"
+                }
+            }
+        ],
+        "loads_process_list": [],
+        "list_other_processes": [
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.ReferenceNode",
+                    "variable_name": "ANGULAR_VELOCITY",
+                    "interval": [0.0, 0.0],
+                    "constrained": [false, false, false],
+                    "value": [0.1, 10.0, 0.0]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.ReferenceNode",
+                    "variable_name": "ANGULAR_ACCELERATION",
+                    "interval": [0.0, 0.0],
+                    "constrained": [false, false, false],
+                    "value": [0.0, 0.0, -0.4224]
+                }
+            },
+            {
+                "python_module": "json_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "JsonOutputProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.ReferenceNode",
+                    "output_file_name": "reference_node_results.json",
+                    "output_variables": ["ANGULAR_VELOCITY"],
+                    "time_frequency": 0.01
+                }
+            },
+            {
+                "python_module": "json_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "JsonOutputProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.HandleEnd",
+                    "output_file_name": "handle_end_results.json",
+                    "output_variables": ["DISPLACEMENT"],
+                    "time_frequency": 0.01
+                }
+            }
+        ]
+    },
+    "output_processes": {
+        "vtk_output": [
+            {
+                "python_module": "vtk_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "VtkOutputProcess",
+                "Parameters": {
+                    "model_part_name": "Structure",
+                    "output_control_type": "step",
+                    "output_interval": 40,
+                    "file_format": "ascii",
+                    "output_sub_model_parts": false,
+                    "output_path": "vtk_output",
+                    "nodal_solution_step_data_variables": ["DISPLACEMENT", "VELOCITY"]
+                }
+            }
+        ]
+    }
+}

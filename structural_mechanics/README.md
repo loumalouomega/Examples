@@ -14,10 +14,13 @@ The Examples are continously updated and extended
 - [Beam Roll Up](validation/beam_roll_up/README.md)
 - [Truss Two-Bar-Truss Snapthrough](validation/truss_snap_through/README.md)
 - [Two-Dimensional Circular Truss-Arch Snapthrough](validation/two_dimensional_circular_truss_arch_snapthrough/README.md)
+- [Roll-up of a strip with a rigid end](validation/rigid_body_strip_roll_up/README.md)
+- [Free rotation of a T-handle](validation/rigid_body_t_handle/README.md)
 
 ## Use Cases
 - [Disk subjected to centrifugal force - periodic boundary conditions](use_cases/periodic_bc_example/README.md)
 - [Tensile test examples](use_cases/tensile_test_example/README.md)
 - [Anoeta stadium truss eigenvalue analysis](use_cases/anoeta_stadium_truss_eigenvalue_analysis/README.md)
+- [Slew manoeuvre of a satellite with flexible solar panels](use_cases/rigid_body_satellite_slew/README.md)
 
 

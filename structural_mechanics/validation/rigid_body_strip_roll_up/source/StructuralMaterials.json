@@ -1,0 +1,35 @@
+{
+    "properties": [
+        {
+            "model_part_name": "Structure.Strip",
+            "properties_id": 1,
+            "Material": {
+                "constitutive_law": {
+                    "name": "LinearElasticPlaneStress2DLaw"
+                },
+                "Variables": {
+                    "DENSITY": 1000.0,
+                    "YOUNG_MODULUS": 12000000.0,
+                    "POISSON_RATIO": 0.0,
+                    "THICKNESS": 0.1
+                },
+                "Tables": {}
+            }
+        },
+        {
+            "model_part_name": "Structure.RigidBody",
+            "properties_id": 2,
+            "Material": {
+                "constitutive_law": {
+                    "name": "LinearElastic3DLaw"
+                },
+                "Variables": {
+                    "DENSITY": 1000.0,
+                    "YOUNG_MODULUS": 12000000.0,
+                    "POISSON_RATIO": 0.0
+                },
+                "Tables": {}
+            }
+        }
+    ]
+}

@@ -1,0 +1,124 @@
+{
+    "problem_data": {
+        "problem_name": "rigid_body_strip_roll_up",
+        "parallel_type": "OpenMP",
+        "echo_level": 0,
+        "start_time": 0.0,
+        "end_time": 0.99
+    },
+    "solver_settings": {
+        "solver_type": "static",
+        "model_part_name": "Structure",
+        "domain_size": 3,
+        "echo_level": 0,
+        "analysis_type": "non_linear",
+        "model_import_settings": {
+            "input_type": "mdpa",
+            "input_filename": "rigid_body_strip_roll_up"
+        },
+        "material_import_settings": {
+            "materials_filename": "StructuralMaterials.json"
+        },
+        "rotation_dofs": true,
+        "convergence_criterion": "displacement_criterion",
+        "displacement_relative_tolerance": 1e-08,
+        "displacement_absolute_tolerance": 1e-10,
+        "max_iteration": 20,
+        "time_stepping": {
+            "time_step": 0.02
+        }
+    },
+    "processes": {
+        "constraints_process_list": [
+            {
+                "python_module": "assign_rigid_body_process",
+                "kratos_module": "KratosMultiphysics.StructuralMechanicsApplication",
+                "process_name": "AssignRigidBodyProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.RigidBody",
+                    "reference_node_model_part_name": "Structure.ReferenceNode"
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.Support",
+                    "variable_name": "DISPLACEMENT",
+                    "interval": [0.0, "End"],
+                    "constrained": [true, true, true],
+                    "value": [0.0, 0.0, 0.0]
+                }
+            },
+            {
+                "python_module": "assign_vector_variable_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorVariableProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.Support",
+                    "variable_name": "ROTATION",
+                    "interval": [0.0, "End"],
+                    "constrained": [true, true, true],
+                    "value": [0.0, 0.0, 0.0]
+                }
+            }
+        ],
+        "loads_process_list": [
+            {
+                "python_module": "assign_vector_by_direction_to_condition_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "AssignVectorByDirectionToConditionProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.ReferenceNode",
+                    "variable_name": "POINT_MOMENT",
+                    "interval": [0.0, "End"],
+                    "modulus": "1.5*pi*100.0*t",
+                    "direction": [0.0, -1.0, 0.0]
+                }
+            }
+        ],
+        "list_other_processes": [
+            {
+                "python_module": "json_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "JsonOutputProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.ReferenceNode",
+                    "output_file_name": "reference_node_results.json",
+                    "output_variables": ["DISPLACEMENT", "ROTATION"],
+                    "time_frequency": 0.0
+                }
+            },
+            {
+                "python_module": "json_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "JsonOutputProcess",
+                "Parameters": {
+                    "model_part_name": "Structure.StripEnd",
+                    "output_file_name": "strip_end_results.json",
+                    "output_variables": ["DISPLACEMENT", "ROTATION"],
+                    "time_frequency": 0.0
+                }
+            }
+        ]
+    },
+    "output_processes": {
+        "vtk_output": [
+            {
+                "python_module": "vtk_output_process",
+                "kratos_module": "KratosMultiphysics",
+                "process_name": "VtkOutputProcess",
+                "Parameters": {
+                    "model_part_name": "Structure",
+                    "output_control_type": "step",
+                    "output_interval": 1,
+                    "file_format": "ascii",
+                    "output_sub_model_parts": false,
+                    "output_path": "vtk_output",
+                    "nodal_solution_step_data_variables": ["DISPLACEMENT", "ROTATION"]
+                }
+            }
+        ]
+    }
+}
