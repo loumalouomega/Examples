@@ -1,17 +1,23 @@
 # SandboxApplication Examples
 
-Complex multiphysics, nonlinear, high-order, and transient examples powered by **Kratos Multiphysics `SandboxApplication`** (runtime variational-form JIT element and condition generation — no C++ recompilation required).
+Complex multiphysics, nonlinear, high-order, non-standard FE, and transient examples powered by **Kratos Multiphysics `SandboxApplication`** (runtime variational-form JIT element and condition generation — no C++ recompilation required).
 
-## Pure-BSD Native DSL Demos (Zero FEniCSx Required)
+## Pure-BSD Native DSL Demos (10 Demos — Zero FEniCSx Required)
 
-These examples run on the **100% BSD-3-Clause** `SandboxApplication.dsl` + `native_backend` pipeline — only standard `numpy` and `sympy` are needed:
+These examples run on the **100% BSD-3-Clause** `SandboxApplication.dsl` + `native_backend` pipeline — only standard `numpy`, `sympy`, and `matplotlib` are needed:
 
 | Example | Geometry | Key Features |
 | :--- | :--- | :--- |
 | [ConstitutiveLaw Bridge, VTK Post-Processing & C++/GPU Export](pure_bsd_dsl/constitutive_law_and_cpp_gpu_export/README.md) | `Quadrilateral2D4` | `dsl.constitutive_law` (`LinearElasticPlaneStrain2DLaw`), Gauss-point `VON_MISES_STRESS`, `export_cpp(mode="kernel"\|"sympy_gauss")`, Kokkos GPU `export_gpu_cpp` |
-| [Stabilized ASGS Navier–Stokes + Batched Assembly & Schur Field-Split](pure_bsd_dsl/stabilized_navier_stokes_field_split_schur/README.md) | `Triangle2D3` (P1–P1 mixed) | `stabilization.navier_stokes_asgs`, `SandboxBlockBuilderAndSolver`, `get_field_split_indices`, Schur GMRES & Trilinos `block_schur` JSON |
-| [Elastodynamics (Bossak / `Kratos::Future`) & Discrete Adjoint Sensitivities](pure_bsd_dsl/elastodynamics_and_adjoint_sensitivity/README.md) | `Quadrilateral2D4` | Separate `mass_form`/`damping_form`, `ResidualBasedBossakDisplacementScheme`, `SandboxAdjointSensitivity` (`dC/dE` to `6.15e-16` & nodal `SHAPE_SENSITIVITY`) |
+| [Stabilized ASGS Navier–Stokes + Batched Assembly & Schur Field-Split](pure_bsd_dsl/stabilized_navier_stokes_field_split_schur/README.md) | `Triangle2D3` (P1–P1 mixed) | `stabilization.navier_stokes_asgs`, `SandboxBlockBuilderAndSolver`, `get_field_split_indices`, Schur GMRES (`3.24e-13`) & Trilinos `block_schur` JSON |
+| [Elastodynamics (Bossak / `Kratos::Future`) & Discrete Adjoint Sensitivities](pure_bsd_dsl/elastodynamics_and_adjoint_sensitivity/README.md) | `Quadrilateral2D4` | Separate `mass_form`/`damping_form`, `ResidualBasedBossakDisplacementScheme`, `SandboxAdjointSensitivity` (`dC/dE` rel err `6.15e-16` & nodal `SHAPE_SENSITIVITY`) |
 | [Cut-FEM (Nitsche) & Non-Matching Mortar Coupling](pure_bsd_dsl/cutfem_and_non_matching_mortar/README.md) | `Triangle2D3` & `Quadrilateral2D4` | `allow_custom_quadrature=True`, level-set Cut-FEM clipping (`1.78e-15`), `3×3` vs `5×5` non-matching Q4 Mortar (`2.00e-15`) |
+| [Nearly Incompressible Cook's Membrane ($\nu=0.4999$): FIC Q1–Q1 & Q1–P0 (`DG0`)](pure_bsd_dsl/cooks_membrane_nearly_incompressible_fic_q1p0/README.md) | `Quadrilateral2D4` + `Line2D2` | Volumetric locking relief (`Q1` vs `FIC Q1–Q1` vs `Q1–P0 DG0`), `mixed_up_elasticity_stabilized`, convergence & pressure plot |
+| [High-Péclet Skew Advection: SUPG, YZβ/Codina DC & CIP (`dS`)](pure_bsd_dsl/high_peclet_skew_advection_shock_capturing_cip/README.md) | `Triangle2D3` | $\mathrm{Pe}_h \approx 500$, Galerkin vs SUPG vs YZβ+Codina DC (`0.0000` overshoot!) vs Continuous Interior Penalty (`dS`), 4-panel contour plot |
+| [Complex-Valued (`complex128`) 2D Helmholtz Acoustic Waveguide](pure_bsd_dsl/complex128_helmholtz_acoustic_waveguide/README.md) | `Triangle2D6` + `Line2D3` | `scalar_type="complex128"` real/imag split C99 codegen, Sommerfeld absorbing Robin `ds(1)` ($p = e^{ikx}$, zero reflection), centerline & field plot |
+| [Strongly Coupled 2D Partitioned ALE-FSI (Aitken Relaxation)](pure_bsd_dsl/partitioned_ale_fsi_flexible_channel/README.md) | `Triangle2D3` + `Line2D2` | `ale_navier_stokes_form`, `ale_mesh_motion_form`, `PartitionedFSICoupler` (Aitken `< 1e-9`), `CoSimulationApplication` JSON, convergence & deformed mesh plot |
+| [3D Curved Surface Laplace–Beltrami Manifold (`Quadrilateral3D9`)](pure_bsd_dsl/surface_laplace_beltrami_3d_manifold/README.md) | `Quadrilateral3D9` + `Line3D3` | First-fundamental-form metric $\mathbf{g}=\mathbf{J}^T\mathbf{J}$, tangential gradients, co-normal `ds(1)` on curved 3D cylinder ($O(h^4)$ superconvergence), 3D surface plot |
+| [Quadratic `DG2` SIPG (`dS`) & $H(\mathrm{div})$ `RT1` Flux Reconstruction](pure_bsd_dsl/dg2_sipg_and_hdiv_rt1_mixed_poisson/README.md) | `Triangle2D6` | Unshared `DG2` SIPG with zero strong Dirichlet BCs ($O(h^3)$) + mixed-orientation $H(\mathrm{div})$ `RT1` Piola reconstruction (`9.26e-14`) |
 
 ```sh
 # Pure-BSD demos (zero FEniCSx required):
