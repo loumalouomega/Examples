@@ -2,7 +2,7 @@
 
 Complex multiphysics, nonlinear, high-order, non-standard FE, and transient examples powered by **Kratos Multiphysics `SandboxApplication`** (runtime variational-form JIT element and condition generation — no C++ recompilation required).
 
-## Pure-BSD Native DSL Demos (10 Demos — Zero FEniCSx Required)
+## Pure-BSD Native DSL Demos (13 Demos — Zero FEniCSx Required)
 
 These examples run on the **100% BSD-3-Clause** `SandboxApplication.dsl` + `native_backend` pipeline — only standard `numpy`, `sympy`, and `matplotlib` are needed:
 
@@ -18,6 +18,9 @@ These examples run on the **100% BSD-3-Clause** `SandboxApplication.dsl` + `nati
 | [Strongly Coupled 2D Partitioned ALE-FSI (Aitken Relaxation)](pure_bsd_dsl/partitioned_ale_fsi_flexible_channel/README.md) | `Triangle2D3` + `Line2D2` | `ale_navier_stokes_form`, `ale_mesh_motion_form`, `PartitionedFSICoupler` (Aitken `< 1e-9`), `CoSimulationApplication` JSON, convergence & deformed mesh plot |
 | [3D Curved Surface Laplace–Beltrami Manifold (`Quadrilateral3D9`)](pure_bsd_dsl/surface_laplace_beltrami_3d_manifold/README.md) | `Quadrilateral3D9` + `Line3D3` | First-fundamental-form metric $\mathbf{g}=\mathbf{J}^T\mathbf{J}$, tangential gradients, co-normal `ds(1)` on curved 3D cylinder ($O(h^4)$ superconvergence), 3D surface plot |
 | [Quadratic `DG2` SIPG (`dS`) & $H(\mathrm{div})$ `RT1` Flux Reconstruction](pure_bsd_dsl/dg2_sipg_and_hdiv_rt1_mixed_poisson/README.md) | `Triangle2D6` | Unshared `DG2` SIPG with zero strong Dirichlet BCs ($O(h^3)$) + mixed-orientation $H(\mathrm{div})$ `RT1` Piola reconstruction (`9.26e-14`) |
+| [Higher-Order P3/P4 Lagrange, 3D Serendipity H20 & Exact IGA NURBS](pure_bsd_dsl/higher_order_p3_p4_serendipity_and_iga_nurbs/README.md) | `Triangle2D10/15`, `Hexahedra3D20`, NURBS | Exponential $p$-convergence (`P1`–`P4`), 3D `H20` serendipity (`2.22e-16`), exact rational NURBS quarter-annulus (`4.44e-16` arc err, $O(h^{3.09})$) |
+| [3D Cut-FEM (Marching Tetrahedra) & 3D Non-Matching Surface Mortar](pure_bsd_dsl/cutfem_3d_and_non_matching_mortar_3d/README.md) | `Tetrahedra3D4`, `Hexahedra3D8` | 3D tilted-plane Cut-FEM Nitsche (`1.33e-15` Tet4 / `5.77e-13` Hex8) + 3D `2×2×2` vs `3×3×3` planar Mortar (`2.67e-15` Hex8 / `8.88e-15` Tet4) |
+| [Live GPU / Kokkos / SYCL / OpenMP-Target Runtime CSR Assembly](pure_bsd_dsl/live_gpu_runtime_csr_assembly/README.md) | `Quadrilateral2D4`, `Tetrahedra3D4` | `form.compile_gpu_runtime` fused batch eval + atomic CSR scatter across `kokkos`/`sycl`/`openmp_target` (`1.18e-16` 2D elasticity & `5.55e-17` 3D nonlinear vs CPU) |
 
 ```sh
 # Pure-BSD demos (zero FEniCSx required):
